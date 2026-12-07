@@ -91,7 +91,7 @@ Designed for flexibility and clarity, it’s ideal for learning, rapid prototypi
     * B. [Components](components)
     * C. [Layouts](layouts)
     * D. [Navigation Bar](nav_bar)
-    * E. [Pagination](pagination) <span class="label label-green">New in 4.0</span>
+    * E. [Pagination](pagination) <span class="label label-blue">Improved in 4.0</span>
     * F. [Views](views)
     * G. [Widgets](widgets)
 
