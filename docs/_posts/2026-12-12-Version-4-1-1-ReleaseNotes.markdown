@@ -22,6 +22,7 @@ categories: release
 - Resolved issue where every new command created with `make:command` is named `FooCommand`
 - Resolved undefined variable warning in ProfileImageDir command
 - Resolved path issues with `Uploads::upload` function
+
 ---
 
 <br>
