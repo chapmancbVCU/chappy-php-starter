@@ -26,8 +26,8 @@ $commandSources = [
         'path'      => ROOT . DS . 'vendor' . DS . 'chappy-php' . DS . 'chappy-php-framework' . DS . 'src' . DS . 'Console' . DS . 'Commands',
     ],
     [
-        'namespace' => 'App\\Lib\\Console\\Commands',
-        'path'      => ROOT . DS . 'app' . DS . 'Lib' . DS . 'Console' . DS . 'Commands',
+        'namespace' => 'App\\Console\\Commands',
+        'path'      => ROOT . DS . 'app' . DS . 'Console' . DS . 'Commands',
     ],
 ];
 
