@@ -244,10 +244,10 @@ Generating your own command is easy.  We will make a fake command called Foo as 
 php console make:command Foo
 ```
 
-The output of this command will be a file called `FooCommand.php` and will be located under `app/Lib/Console/Commands`.  The console application will throw an error until you set the name of the command.  The resulting file is shown below:
+The output of this command will be a file called `FooCommand.php` and will be located under `app/Console/Commands`.  The console application will throw an error until you set the name of the command.  The resulting file is shown below:
 
 ```php
-namespace App\Lib\Console\Commands;
+namespace App\Console\Commands;
  
 use Console\ConsoleCommand;
 use Symfony\Component\Console\Input\InputArgument;
@@ -286,7 +286,7 @@ The parent `CommandConsole` class has two instance variables for `InputInterface
 <br>
 
 ## 5. Command Helpers <a id="command-helpers"></a>
-Since this framework is fully Object-Oriented you can generate helper files to modularize tasks that need to be used across multiple commands.  Helpers can be found at `app\Lib\Console\Helpers`.
+Since this framework is fully Object-Oriented you can generate helper files to modularize tasks that need to be used across multiple commands.  Helpers can be found at `app\Console\Helpers`.
 
 You can build your own command helper class by running the `make:command-helper` command.  Let's create a FooHelper class by running the following:
 
@@ -297,7 +297,7 @@ php console make:command:helper FooHelper
 Once your run this command the file generated will look as follows:
 
 ```php
-namespace App\Lib\Console\Helpers;
+namespace App\Console\Helpers;
 
 use Symfony\Component\Console\Command\Command;
 
