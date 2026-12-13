@@ -4,9 +4,10 @@ title:  "Version 4.1.0 Release Notes!"
 date:   2026-11-22 18:00:00 -0500
 categories: release
 ---
----
 
 🎉 **Version 4.1.0 of the Chappy PHP Framework is here!**
+---
+---
 
 ### Added
 - `chappyHot` plugin to derive host, port, origin, and HMR host from VITE_DEV_SERVER
