@@ -5,7 +5,8 @@
         "Manage ACLS" : "admindashboard/manageACLs",
         "Attachments" : "admindashboard/attachments",
         "Queue Manager" : "admindashboard/queueManager",
-        "Notifications" : "admindashboard/notifications"
+        "Notifications" : "admindashboard/notifications",
+        "Database Inspector" : "Dbinspector/index"
     },
     "User Guide" : "https://chapmancbvcu.github.io/chappy-php-starter/"
 }

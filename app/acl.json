@@ -18,6 +18,6 @@
     },
     "DBInspector" : {
         "denied" : {},
-        "Database" : ["index", "table", "rows", "migrations"]
+        "Dbinspector" : ["index", "table", "rows", "migrations"]
     }
 }
