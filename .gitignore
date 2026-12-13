@@ -12,6 +12,7 @@ Thumbs.db*
 !/config/config.php
 !/config/console.php
 !/config/database.php
+!/config/db_inspector.php
 !/config/email.php
 !/config/notifications.php
 !/config/password.php
