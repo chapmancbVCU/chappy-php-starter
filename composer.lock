@@ -142,16 +142,16 @@
         },
         {
             "name": "chappy-php/chappy-php-framework",
-            "version": "v4.1.1",
+            "version": "v4.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/chapmancbVCU/chappy-php-framework.git",
-                "reference": "6ca9645d684967e8be6afd0b3f134da39359de02"
+                "reference": "d060d605838941c2834031fc239bdf35899420c7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/chapmancbVCU/chappy-php-framework/zipball/6ca9645d684967e8be6afd0b3f134da39359de02",
-                "reference": "6ca9645d684967e8be6afd0b3f134da39359de02",
+                "url": "https://api.github.com/repos/chapmancbVCU/chappy-php-framework/zipball/d060d605838941c2834031fc239bdf35899420c7",
+                "reference": "d060d605838941c2834031fc239bdf35899420c7",
                 "shasum": ""
             },
             "require": {
@@ -205,9 +205,9 @@
             "description": "A lightweight and extensible PHP MVC framework.",
             "support": {
                 "issues": "https://github.com/chapmancbVCU/chappy-php-framework/issues",
-                "source": "https://github.com/chapmancbVCU/chappy-php-framework/tree/v4.1.1"
+                "source": "https://github.com/chapmancbVCU/chappy-php-framework/tree/v4.1.2"
             },
-            "time": "2026-12-05T21:23:03+00:00"
+            "time": "2026-12-12T16:09:23+00:00"
         },
         {
             "name": "doctrine/inflector",
