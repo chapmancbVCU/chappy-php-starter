@@ -288,7 +288,7 @@ The parent `CommandConsole` class has two instance variables for `InputInterface
 ## 5. Command Helpers <a id="command-helpers"></a>
 Since this framework is fully Object-Oriented you can generate helper files to modularize tasks that need to be used across multiple commands.  Helpers can be found at `app\Console\Helpers`.
 
-You can build your own command helper class by running the `make:command-helper` command.  Let's create a FooHelper class by running the following:
+You can build your own command helper class by running the `make:command:helper` command.  Let's create a FooHelper class by running the following:
 
 ```sh
 php console make:command:helper FooHelper
