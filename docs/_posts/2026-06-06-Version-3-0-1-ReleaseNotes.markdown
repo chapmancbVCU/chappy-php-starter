@@ -8,8 +8,6 @@ categories: release
 
 🎉 **Version 3.0.1 of the Chappy PHP Framework is here!**
 
-This is the most feature-packed release to date, introducing updates for form validation
-
 ---
 
 ## 🚀 New Features

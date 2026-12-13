@@ -4,9 +4,10 @@ title:  "Version 4.0.2 Release Notes!"
 date:   2026-11-15 12:00:00 -0500
 categories: hotfix
 ---
+---
 
 **Hotfix 4.0.2**
----
+
 ---
 
 ### Added

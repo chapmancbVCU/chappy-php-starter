@@ -4,6 +4,12 @@ title:  "Version 2.0.2 Release Notes!"
 date:   2026-02-01 20:25:00 -0500
 categories: hotfix
 ---
+---
+
+**Hotfix 2.0.2**
+
+---
+
 Performed the following updates:
 - Made frequency of logging configurable based on severity level
 - Made frequency of console logging configurable based on severity level
