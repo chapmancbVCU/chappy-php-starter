@@ -15,5 +15,9 @@
     "Admin" : {
         "denied" : {},
         "Admindashboard" : ["*"]
+    },
+    "DBInspector" : {
+        "denied" : {},
+        "Database" : ["index", "table", "rows", "migrations"]
     }
 }
