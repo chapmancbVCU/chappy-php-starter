@@ -87,6 +87,16 @@ The LoggedIn object is a different such that it contains a denied object that ha
 - "*" means all actions in that controller are allowed.
 - "denied" can override permissions for specific actions.
 
+💡 Feature-Specific Roles:
+A role does not need to describe a type of user.  It can also gate a single sensitive feature.  The [Database Inspector](database_inspector) uses its own `DBInspector` role so that administrators can manage users without also being able to read raw database tables:
+```json
+"DBInspector" : {
+    "denied" : {},
+    "Dbinspector" : ["index", "table", "rows", "migrations"]
+}
+```
+A user can hold several roles at once, and access is granted if any of their roles allows it.
+
 🛠 Example: Adding a changePassword Action
 To allow "LoggedIn" users to change their password, update the ACL:
 ```json
@@ -145,3 +155,4 @@ Use the same name for:
 - [User Registration and Authentication](user_registration_and_authentication)
 - [Views](views)
 - [Session and Flash Messages](session_and_flash_messages)
+- [Database Inspector](database_inspector)

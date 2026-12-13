@@ -2,6 +2,7 @@
 layout: default
 title: "Administration"
 nav_order: 4
+has_children: true
 ---
 
 # Administration
@@ -16,6 +17,7 @@ nav_order: 4
 8. [Account Status](#account-status)
 9. [Delete Account](#delete-account)
 10. [Manage Access Control Levels (ACLs)](#manage-acls)
+11. [Database Inspector](#database-inspector)
 
 <br>
 
@@ -28,6 +30,7 @@ Administration features can be accessed by any user who belongs to the admin gro
 5. Activate or deactivate users
 6. Delete users
 7. Manage Access Control Levels (ACLs)
+8. Inspect the database in read-only mode (requires the separate `DBInspector` role)
 
 > ⚠️ **Security Tip:** Only trusted users should be assigned administrator rights. Admins have full visibility and control over user accounts and system roles.
 
@@ -62,6 +65,7 @@ Admins can click buttons to view, edit, reset passwords, or delete accounts.
 The navigation bar includes an Administration Menu for users with the Admin ACL. It provides quick access to:
 - Administration Dashboard
 - ACL Management View 
+- Database Inspector (only shown to users with the `DBInspector` role)
 
 An image of the Administration Menu is shown in figure 2.
 
@@ -125,3 +129,10 @@ This view provides the ability to manage ACLs that are available to your project
 - Add, remove, and edit ACLs not assigned to any users
 
 More about ACLs can be found in the [ACLs](access_control_levels) section of the user guide.
+
+<br>
+
+## 11. Database Inspector <a id="database-inspector"></a>
+The Database Inspector is a read-only view of your application's tables, columns, indexes, rows, and migrations.  It is disabled by default and uses its own `DBInspector` role, so administrator access alone does not grant it.
+
+Setup, access, masking of sensitive columns, and security recommendations are covered in the [Database Inspector](database_inspector) section of the user guide.
