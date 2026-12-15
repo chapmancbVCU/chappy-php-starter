@@ -258,15 +258,13 @@ For SQLite, a dedicated connection opens the database file in read-only mode.  N
 <br>
 
 ## 9. Audit Logging <a id="audit-logging"></a>
-Every page view is written to the application log at the `info` level:
+Every page view is written to the application log at the `notice` level:
 
 ```
 [db-inspector] user=admin action=rows table=users q="smith" ip=127.0.0.1
 ```
 
 Each entry records the user, the page, the table, any search term, and the client IP address.
-
-> ⚠️ **Note:** These entries are only written when the `LOGGING` value in your `.env` file is `info` or `debug`.  If you raise the log level in production (for example to `warning`), inspector activity will not be recorded.
 
 More about logs can be found in the [Debugging and Logs](debugging_and_logs) section.
 
