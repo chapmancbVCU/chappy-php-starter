@@ -266,6 +266,8 @@ Every page view is written to the application log at the `notice` level:
 
 Each entry records the user, the page, the table, any search term, and the client IP address.
 
+> ⚠️ **Note:** These entries are only written when the `LOGGING` value in your `.env` file is `info`, `debug`, or `notice`.  If you raise the log level in production (for example to `warning`), inspector activity will not be recorded.
+
 More about logs can be found in the [Debugging and Logs](debugging_and_logs) section.
 
 <br>
