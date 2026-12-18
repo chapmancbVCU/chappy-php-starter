@@ -416,7 +416,7 @@ The third argument is used to populate the message that gets printed out to the 
 The `ConsoleLogger::log()` function is used to present to the user logging information.  The following is an example of how to call this function:
 
 ```php
-ConsoleLogger::log("My message", Logger::INFO, Tools::BG_RED, Tools::TEXT_WHITE);
+ConsoleLogger::log("My message", ConsoleLogger::INFO, ConsoleLogger::BG_RED, ConsoleLogger::TEXT_WHITE);
 ```
 
 This function can be called using the `console()` global using the same parameters.
@@ -465,32 +465,32 @@ Global functions for console logging are also available based on severity level.
 A `LoggerLevelException` is thrown if the `$level` parameter does not match a supported Logger Alert Level.
 
 The following is a list of supported background colors (`const`):
-1. `Tools::BG_BLACK`
-2. `Tools::BG_RED`
-3. `Tools::BG_GREEN`
-4. `Tools::BG_YELLOW`
-5. `Tools::BG_BLUE`
-6. `Tools::BG_MAGENTA`
-7. `Tools::BG_CYAN`
-8. `Tools::BG_LIGHT_GREY`
+1. `ConsoleLogger::BG_BLACK`
+2. `ConsoleLogger::BG_RED`
+3. `ConsoleLogger::BG_GREEN`
+4. `ConsoleLogger::BG_YELLOW`
+5. `ConsoleLogger::BG_BLUE`
+6. `ConsoleLogger::BG_MAGENTA`
+7. `ConsoleLogger::BG_CYAN`
+8. `ConsoleLogger::BG_LIGHT_GREY`
 
 The following text colors are supported (`const`):
-1. `Tools::TEXT_BLACK`
-2. `Tools::TEXT_WHITE`
-3. `Tools::TEXT_DARK_GREY`
-4. `Tools::TEXT_RED`
-5. `Tools::TEXT_GREEN`
-6. `Tools::TEXT_BROWN`
-7. `Tools::TEXT_YELLOW`
-8. `Tools::TEXT_BLUE`
-9. `Tools::TEXT_MAGENTA`
-10. `Tools::TEXT_CYAN`
-11. `Tools::TEXT_LIGHT_CYAN`
-12. `Tools::TEXT_LIGHT_GREY`
-13. `Tools::TEXT_LIGHT_RED`
-14. `Tools::TEXT_LIGHT_GREEN`
-15. `Tools::TEXT_LIGHT_BLUE`
-16. `Tools::TEXT_LIGHT_MAGENTA`
+1. `ConsoleLogger::TEXT_BLACK`
+2. `ConsoleLogger::TEXT_WHITE`
+3. `ConsoleLogger::TEXT_DARK_GREY`
+4. `ConsoleLogger::TEXT_RED`
+5. `ConsoleLogger::TEXT_GREEN`
+6. `ConsoleLogger::TEXT_BROWN`
+7. `ConsoleLogger::TEXT_YELLOW`
+8. `ConsoleLogger::TEXT_BLUE`
+9. `ConsoleLogger::TEXT_MAGENTA`
+10. `ConsoleLogger::TEXT_CYAN`
+11. `ConsoleLogger::TEXT_LIGHT_CYAN`
+12. `ConsoleLogger::TEXT_LIGHT_GREY`
+13. `ConsoleLogger::TEXT_LIGHT_RED`
+14. `ConsoleLogger::TEXT_LIGHT_GREEN`
+15. `ConsoleLogger::TEXT_LIGHT_BLUE`
+16. `ConsoleLogger::TEXT_LIGHT_MAGENTA`
 
 **Failure Modes**
 
