@@ -12,6 +12,7 @@ categories: hotfix
 
 ### Fixed
 - Removed test code that caused an error message when running `migrate:status`.
+
 ---
 
 Thank you to everyone testing, building, and exploring Chappy v4!
