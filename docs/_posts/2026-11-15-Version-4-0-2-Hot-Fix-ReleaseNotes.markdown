@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Version 4.0.2 Release Notes!"
+title:  "Version 4.0.2 Hot Fix!"
 date:   2026-11-15 12:00:00 -0500
 categories: hotfix
 ---

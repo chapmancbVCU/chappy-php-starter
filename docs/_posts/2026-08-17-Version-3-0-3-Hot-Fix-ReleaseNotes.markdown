@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Version 3.0.3 Release Notes!"
+title:  "Version 3.0.3 Hot Fix!"
 date:   2026-08-17 17:00:00 -0500
 categories: hotfix
 ---

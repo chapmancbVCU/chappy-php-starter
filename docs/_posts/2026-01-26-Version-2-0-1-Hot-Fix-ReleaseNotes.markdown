@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Version 2.0.1 Release Notes!"
+title:  "Version 2.0.1 Hot Fix!"
 date:   2026-01-26 16:23:00 -0500
 categories: hotfix
 ---

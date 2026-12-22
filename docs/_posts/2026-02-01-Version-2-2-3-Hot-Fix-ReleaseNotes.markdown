@@ -1,6 +1,6 @@
 ---
 layout: post
-title:  "Version 2.2.3 Release Notes!"
+title:  "Version 2.2.3 Hot Fix!"
 date:   2026-04-18 14:00:00 -0500
 categories: hotfix
 ---
