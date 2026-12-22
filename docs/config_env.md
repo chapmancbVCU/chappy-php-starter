@@ -39,12 +39,12 @@ Controls overall runtime behavior.
 
 **DEBUG**
 
-Enables detailed error output and verbose logging when set to `true`. Should be `false` in production.
+Displays details about errors, including source code, when set to `true`. **Must be `false` in production.**  When it is `false` or not set, errors are logged and users are presented with a generic page.
 
 **LOGGING**
 
 Sets the minimum PSR-3 severity level written to logs (`debug`, `info`, `notice`, `warning`, `error`, etc).
-Messages below this threshold are ignored.
+Messages below this threshold are ignored.  Defaults to `info` when not set or left empty.
 
 **APP_ENV**
 
@@ -243,7 +243,8 @@ The Env utility helps load and manage environment variables from a `.env` file.
 #### A. 📌 Features
 * ✅ Loads environment variables from a .env file.
 * ✅ Automatically converts "true" / "false" to booleans.
-* ✅ Automatically converts numeric values to integers or floats.
+* ✅ Leaves numeric values as strings so passwords and codes with leading zeros are not changed.  Cast when you need a number: `(int)Env::get('MAX_USERS')`.
+* ✅ Uses variables set by the system (Docker, CI, or the web server).  These take priority over the `.env` file.
 * ✅ Provides a `get()` method to retrieve variables with default values.
 
 <br>
@@ -286,9 +287,9 @@ echo env(''APP_NAME')
 | `.env` Value | `Env::get('KEY')` Output |
 |-------|-------|
 | `DEBUG=true` | `true` (boolean) |
-| `MAX_USERS=100` | `100` (integer) |
+| `MAX_USERS=100` | `"100"` (string) |
 | `ENABLE_FEATURE=false` | `false` (boolean) |
-| `PI=3.14` | `3.14` (float) |
+| `PI=3.14` | `"3.14"` (string) |
 
 <br>
 
@@ -308,6 +309,7 @@ The `Config` utility helps manage configuration files stored in the `config/` di
 * ✅ Loads configuration files dynamically.
 * ✅ Uses dot notation (`config('app.name')`) for nested values.
 * ✅ Provides default values when keys are missing.
+* ✅ Converts "true" / "false" to booleans.  Numeric strings are not changed.
 
 <br>
 

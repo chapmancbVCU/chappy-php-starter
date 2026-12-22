@@ -57,7 +57,7 @@ HomeController::index()
 <br>
 
 ## 4. Fallbacks <a id="fallbacks"></a>
-If a controller does not exist the user is redirected to a view indicating the issue.  When an action does not exist then whoops displays an error indicating the function does not exist in the controller.
+If a controller does not exist the user is redirected to a view indicating the issue.  When an action does not exist the user is redirected to the not found view.
 
 <br>
 

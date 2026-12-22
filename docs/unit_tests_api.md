@@ -94,6 +94,9 @@ Runs the unit test for your testing suite.
 Parameter:
 - `string $test` - The test to be performed.
 
+Returns:
+- `int` - `Command::SUCCESS` if tests passed, otherwise `Command::FAILURE`.
+
 <br>
 
 ### G. `selectByTestName()`
@@ -115,7 +118,7 @@ Parameters:
 - `string $ext` - The file extension.  Best practice is to use const provided by child class.
 
 Returns:
-- `int` - A value that indicates success, invalid, or failure.
+- `int` - `Command::SUCCESS` if tests passed, `Command::FAILURE` if any failed, or `Command::INVALID` if the file is not in the test suite.
 
 <br>
 
@@ -169,7 +172,7 @@ Returns:
 <br>
 
 ### N. `testSuiteStatus()`
-Determines if execution of a test suite(s) is successful.  The result is determined by testing if the status value is set and  its integer value is equal to Command::SUCCESS.
+Determines if execution of a test suite(s) is successful.  At least one status must be `Command::SUCCESS` and none can be `Command::FAILURE`.  Other values, such as `Command::INVALID`, are ignored.
 
 Parameter:
 - `array<int>` - $suiteStatuses Array of integers that indicates a test is successful. 

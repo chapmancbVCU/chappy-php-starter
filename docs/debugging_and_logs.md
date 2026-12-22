@@ -33,6 +33,10 @@ When logging is set to `notice` any messages with a lower severity level is not 
 ## 2. filp/whoops <a id="whoops"></a>
 filp/whoops is a pretty page handler for displaying errors within the browser.  This tool is also included with the Laravel framework.  Thus, inclusion of this tool within this frameworks makes the switch relatively easy.
 
+This page is only displayed when `DEBUG` is `true` in your `.env` file.  Otherwise, errors are written to the logs and the user is presented with a generic page, or a JSON response for requests that accept `application/json`.
+
+> ⚠️ **Warning:** Never set `DEBUG` to `true` on a server that is publicly reachable.  The page includes your source code.  Values from your `.env` file, cookies, and fields with names such as `password` are masked, but error messages can still contain private information.
+
 <br>
 
 ## 3. Logs <a id="logs"></a>
