@@ -10,6 +10,7 @@ nav_order: 1
 1. [Overview](#overview)
 2. [SQLite (In-Memory) for Fast Testing](#sqlite)
 3. [MySQL for Real-World Compatibility](#mysql)
+4. [Protecting Your Data](#protection)
 
 <br>
 
@@ -35,6 +36,9 @@ Update your `phpunit.xml` and make sure `.env.testing` does not exist in your pr
 <env name="DB_CONNECTION" value="sqlite"/>
 <env name="DB_DATABASE" value=":memory:"/>
 ...
+```
+
+This is also what the framework uses when you do not configure a test database.
 
 To toggle on or off refresh, migrations, and seeding uncomment out the following:
 
@@ -99,3 +103,14 @@ DB_SEED=true
 ✅ Requirements
 - MySQL test database must exist (e.g., chappy_test)
 - Test user must have privileges to create/drop tables
+
+<br>
+
+## 4. Protecting Your Data <a id="protection"></a>
+Feature tests drop every table in the test database unless `DB_REFRESH` is `false`.  To protect your data:
+- Database settings for tests never come from your `.env` file.  An in-memory SQLite database is used if nothing is configured.
+- A test does not run if it is set to use the database in your `.env` file, or if only one of `DB_CONNECTION` and `DB_DATABASE` is set.
+
+If you need to run tests that only read from the database in your `.env` file, set `DB_REFRESH`, `DB_MIGRATE`, and `DB_SEED` to `false`.
+
+> ⚠️ **Warning:** Variables set by the system, such as those from Docker, take priority over `.env.testing` and `phpunit.xml`.  Do not run feature tests in an environment where `DB_DATABASE` is set to a real database.
