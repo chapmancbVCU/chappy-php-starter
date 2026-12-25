@@ -57,8 +57,8 @@ This release also contains changes that can affect existing applications:
 - Requests that accept `application/json` receive a JSON response when there is an unhandled error and `DEBUG` is disabled.
 - `serve`, `serve:api`, and `serve:docs` commands return the exit code of the server.
 
-### Under Development
-- The `Console\Shell` classes are included in this release but are still under development.  Functions and behavior may change in a future release.
+### Added
+- The Shell feature is no longer under development and is ready to use.
 
 ### Documentation
 - Updated description of the `DEBUG` setting and the detailed error page.
