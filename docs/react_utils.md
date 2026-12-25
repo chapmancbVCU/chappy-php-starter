@@ -91,6 +91,20 @@ function Edit({user, errors, profileImages}) {
 ## 4. `env()` <a id="env"></a>
 Retrieves available env variables.
 
+The supported variables are as follows:
+- `VITE_APP_DOMAIN`
+- `VITE_S3_BUCKET`
+- `VITE_PW_LOWER_CHAR`
+- `VITE_PW_UPPER_CHAR`
+- `VITE_PW_NUM_CHAR`
+- `VITE_PW_SPECIAL_CHAR`
+- `VITE_PW_MIN_LENGTH`
+- `VITE_PW_MAX_LENGTH`
+- `VITE_SET_PW_MIN_LENGTH`
+- `VITE_SET_PW_MAX_LENGTH`
+- `VITE_STORAGE_PREFIX`
+- `VITE_PROFILE_IMAGE_DIRECTORY`
+
 Parameters:
 - `key` - Environment variable key.
 -  `fallback` - The default value to return if the key is not found.
