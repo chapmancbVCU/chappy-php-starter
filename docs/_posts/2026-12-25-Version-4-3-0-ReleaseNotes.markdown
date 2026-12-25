@@ -1,7 +1,7 @@
 ---
 layout: post
 title:  "Version 4.3.0 Release Notes!"
-date:   2026-12-25 14:00:00 -0500
+date:   2026-12-25 13:00:00 -0500
 categories: release
 ---
 ---
