@@ -26,7 +26,7 @@ Designed for flexibility and clarity, it’s ideal for learning, rapid prototypi
 5. [Console](console) <span class="label label-blue">Improved in 4.0</span>
     * A. [FrameworkQuestion](framework_question)
     * B. [Console Class](console_class)
-    * C. [Shell](shell) <span class="label label-green">New</span>
+    * C. [Shell](shell) <span class="label label-green">New in 4.3.0</span>
 6. [Controllers](controllers)
 7. [Database Migrations and Operations](database_operations)
     * A. [Database Queries](database_queries)
