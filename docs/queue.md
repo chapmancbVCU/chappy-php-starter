@@ -177,6 +177,12 @@ If a job fails:
 - After final failure, it’s marked with `failed_at`
 - You can inspect job state in the `queue` table
 
+Any exception thrown by `handle()` counts as a failure.  The worker logs the message and continues with the next job.
+
+If you stop a worker with `Ctrl+C` or `SIGTERM`, the unfinished job is returned to the queue and starts over when a worker is available.  A job stays reserved if the worker is killed with `SIGKILL` or the server loses power.
+
+> ⚠️ **Note:** Retries require the `database` driver.  Failed jobs are not retried when using Redis.
+
 <br>
 
 ## 9. Queue Table Migration <a id="migration"></a>
