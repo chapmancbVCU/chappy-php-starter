@@ -195,4 +195,21 @@ class ShellTest extends TestCase {
         $this->expectException(LogicException::class);
         Shell::interactive()->quiet()->run(['true'], fn() => null);
     }
+
+    public function test_failure_message_only_includes_end_of_long_output(): void {
+        $result = Shell::quiet()->run('i=1; while [ $i -le 50 ]; do echo "line $i"; i=$((i+1)); done; exit 1');
+        $message = $result->failureMessage();
+
+        $this->assertStringContainsString("... 30 earlier line(s) not shown\nline 31\n", $message);
+        $this->assertStringEndsWith('line 50', $message);
+        $this->assertStringNotContainsString("line 30\n", $message);
+
+        $this->assertStringContainsString("line 1\nline 2\n", $result->failureMessage(null));
+        $this->assertStringContainsString("line 1\n", $result->output());
+    }
+
+    public function test_failure_message_only_includes_last_progress_update(): void {
+        $result = Shell::quiet()->run('printf "start\r\n10%%\r50%%\r90%%\nfailed\n" >&2; exit 1');
+        $this->assertSame("Command failed with exit code 1\nstart\n90%\nfailed", $result->failureMessage());
+    }
 }
