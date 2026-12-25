@@ -10,8 +10,9 @@ nav_order: 4
 1. [Overview](#overview)
 2. [asset](#asset)
 3. [documentTitle](#document-title)
-4. [redirect](#redirect)
-5. [route](#route)
+4. [env](#env)
+5. [redirect](#redirect)
+6. [route](#route)
 
 <br>
 
@@ -87,7 +88,19 @@ function Edit({user, errors, profileImages}) {
 
 <br>
 
-## 4. `redirect()` <a id="redirect"></a>
+## 4. `env()` <a id="env"></a>
+Retrieves available env variables.
+
+Parameters:
+- `key` - Environment variable key.
+-  `fallback` - The default value to return if the key is not found.
+
+Returns:
+- The value of the environment variable or the default value.
+
+<br>
+
+## 5. `redirect()` <a id="redirect"></a>
 Redirects users to a page when API requests are used.  PHP redirect will not work in these cases.
 
 Parameter:
@@ -95,7 +108,7 @@ Parameter:
 
 <br>
 
-## 4. `route()` <a id="route"></a>
+## 6. `route()` <a id="route"></a>
 Redirects a user to a view using dot notation.
 
 Parameters:
