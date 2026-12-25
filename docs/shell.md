@@ -105,7 +105,7 @@ The `run()` function returns a `ShellResult`.
 | `status()` | `Command::SUCCESS` or `Command::FAILURE`. |
 | `duration()` | How long the command ran in seconds. |
 | `command()` | The command, with redacted values hidden. |
-| `failureMessage()` | The reason for a failure followed by any output. |
+| `failureMessage($maxLines)` | The reason for a failure followed by the last 20 lines from both STDOUT and STDERR.  Use `null` for all lines. |
 
 Use `status()` to return the result from a console command:
 ```php
