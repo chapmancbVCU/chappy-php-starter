@@ -57,6 +57,25 @@ Shell::run('ls *.txt | wc -l');
 
 > ⚠️ **Warning:** Never place values from users in a string command.  They could be used to run other commands.
 
+**Adding flags**
+
+Use `setFlags()` to add a flag to an array of arguments.  Call it once for each flag.
+```php
+$args = ['ls'];
+if($showHidden) $args = Shell::setFlags($args, 'all');
+
+Shell::run(Shell::setFlags($args, 'l')); // ls --all -l
+```
+
+| Value | Flag |
+|-------|------|
+| `l` | `-l` |
+| `all` | `--all` |
+| `-la` | `-la` |
+| Empty string | No flag is added. |
+
+A value that starts with a dash is not changed.  Include the dash for combined flags, such as `-la`, and for programs that use one dash for long flags, such as `ffmpeg`.
+
 To process output while the command is running, supply a callback as the second parameter:
 ```php
 Shell::run(['npm', 'install'], function(string $type, string $text): void {

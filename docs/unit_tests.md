@@ -90,7 +90,7 @@ public function test_feature_example_1() {
 ```
 
 ✅ Behavior Details
-- The controller is instantiated using the same logic as the router (`App\Controllers\{Name}Controller`)
+- The controller is instantiated using the same logic as the router.  Your `App\Controllers\{Name}Controller` is used if it exists, otherwise the framework's `Core\Controllers\{Name}Controller` is used
 - The action is called with any extra parameters (mimicking a parsed URL like `/user/edit/3`)
 - Output from the controller is captured using `ob_start()` and returned as a string
 - This method is ideal for asserting against full HTML responses or checking content rendered by views

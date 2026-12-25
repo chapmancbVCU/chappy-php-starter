@@ -212,4 +212,12 @@ class ShellTest extends TestCase {
         $result = Shell::quiet()->run('printf "start\r\n10%%\r50%%\r90%%\nfailed\n" >&2; exit 1');
         $this->assertSame("Command failed with exit code 1\nstart\n90%\nfailed", $result->failureMessage());
     }
+
+    public function test_set_flags(): void {
+        $this->assertSame(['ls', '-l'], Shell::setFlags(['ls'], 'l'));
+        $this->assertSame(['ls', '--all'], Shell::setFlags(['ls'], 'all'));
+        $this->assertSame(['ls', '-la'], Shell::setFlags(['ls'], '-la'));
+        $this->assertSame(['ls'], Shell::setFlags(['ls'], ''));
+        $this->assertSame(['ls', '--all', '-l'], Shell::setFlags(Shell::setFlags(['ls'], 'all'), 'l'));
+    }
 }
