@@ -17,7 +17,8 @@ nav_order: 3
 8. [Environment Variables](#env)
 9. [Protecting Secrets](#redact)
 10. [Using a Different Shell](#custom-shell)
-11. [Testing](#testing)
+11. [Scripts](#scripts)
+12. [Testing](#testing)
     * A. [Faking Commands](#fake)
     * B. [Assertions](#assertions)
 
@@ -227,7 +228,32 @@ Array commands are escaped for `sh`, `bash`, `dash`, `ksh`, and `zsh`.  Other sh
 
 <br>
 
-## 11. Testing <a id="testing"></a>
+## 11. Scripts <a id="scripts"></a>
+Keep scripts for your project in `app/Scripts`.  Create one with the `make:script` command:
+```bash
+php console make:script backup.sh
+```
+
+The new script is ready to run and has a starting line for Bash, PHP (`.php`), or Python (`.py`) based on its extension.  Run it with `script:run`:
+```bash
+php console script:run backup.sh
+```
+
+Use `--category` to organize scripts into sub-directories, and `--param` for each value you want to pass to the script:
+```bash
+php console make:script convert.sh --category=media
+php console script:run convert.sh --category=media --param=input.mp4 --param=output.mov
+```
+
+Things to know:
+- Scripts are connected to your terminal and do not have a time limit.
+- `script:run` returns the exit code of the script.
+- Values from your `.env` file are not available to scripts.  See [Environment Variables](#env).
+- A script you add yourself must be executable.  Use `chmod +x` to change this.
+
+<br>
+
+## 12. Testing <a id="testing"></a>
 
 ### A. Faking Commands <a id="fake"></a>
 Use `Shell::fake()` in your tests so that commands are not actually run.  Supply the commands you expect along with a response for each one.
