@@ -14,11 +14,12 @@ nav_order: 3
 5. [Handling Failures](#failures)
 6. [Displaying Output](#output)
 7. [Interactive Commands](#interactive)
-8. [Environment Variables](#env)
-9. [Protecting Secrets](#redact)
-10. [Using a Different Shell](#custom-shell)
-11. [Scripts](#scripts)
-12. [Testing](#testing)
+8. [Running in the Background](#background)
+9. [Environment Variables](#env)
+10. [Protecting Secrets](#redact)
+11. [Using a Different Shell](#custom-shell)
+12. [Scripts](#scripts)
+13. [Testing](#testing)
     * A. [Faking Commands](#fake)
     * B. [Assertions](#assertions)
 
@@ -119,6 +120,7 @@ The `run()` function returns a `ShellResult`.
 | `successful()` | True if the command finished with an exit code of 0. |
 | `failed()` | True if the command failed, timed out, or was stopped by a signal. |
 | `timedOut()` | True if the command exceeded its timeout or idle timeout. |
+| `stopped()` | True if you stopped the command.  See [Running in the Background](#background). |
 | `output()` | Text written to STDOUT. |
 | `errorOutput()` | Text written to STDERR. |
 | `exitCode()` | The exit code.  This is not meaningful when `timedOut()` is true. |
@@ -192,7 +194,50 @@ Output goes directly to the terminal, so `output()` and `errorOutput()` are empt
 
 <br>
 
-## 8. Environment Variables <a id="env"></a>
+## 8. Running in the Background <a id="background"></a>
+The `run()` function waits for a command to finish.  Use `start()` to continue with other work while it runs.  This allows you to report progress, cancel a command, or run several at once.
+
+```php
+$process = Shell::forever()->start(['ffmpeg', '-i', $input, $output]);
+
+while($process->running()) {
+    if($this->wasCancelled()) $process->stop();
+    usleep(500000);
+}
+
+$process->wait()->throw();
+```
+
+The options from this guide can be used before `start()`.  It returns a `RunningShell` with these functions:
+
+| Function | Description |
+|----------|-------------|
+| `running()` | True while the command is running. |
+| `wait()` | Waits for the command to finish and returns its `ShellResult`. |
+| `stop($gracePeriod)` | Stops the command and returns its `ShellResult`.  The command has 10 seconds to exit on its own by default. |
+| `latestOutput()` | Text written to STDOUT since the last call. |
+| `latestErrorOutput()` | Text written to STDERR since the last call. |
+| `output()` | All text written to STDOUT so far. |
+| `errorOutput()` | All text written to STDERR so far. |
+| `pid()` | The process id, or null when the command is not running. |
+
+When you stop a command, `failed()` and `stopped()` are both true for its result.
+
+To run several commands at once, start all of them before you wait:
+```php
+$processes = array_map(fn($file) => Shell::start(['gzip', $file]), $files);
+foreach($processes as $process) $process->wait()->throw();
+```
+
+Things to know:
+- **The command stops when PHP does.**  It also stops if you do not keep the returned object in a variable.  A command started during a web request ends with that request, so use a [queue](queue) for long tasks.
+- Timeouts are only enforced when you call `running()` or `wait()`, so call one of them regularly.  The default timeout of 60 seconds still applies.
+- Use an array for commands you plan to stop.  With a string, only the shell is stopped and the programs it started may continue.
+- Call `latestOutput()` one more time after the loop, since a command can write more text right before it finishes.
+
+<br>
+
+## 9. Environment Variables <a id="env"></a>
 Commands receive variables set by the system.  Values from your `.env` file are **not** shared with commands.  This protects your secrets, and allows PHPUnit to use `.env.testing`.
 
 Use `env()` when a command needs a value:
@@ -205,7 +250,7 @@ Only the names of these variables are logged.
 
 <br>
 
-## 9. Protecting Secrets <a id="redact"></a>
+## 10. Protecting Secrets <a id="redact"></a>
 Commands are logged by default.  Use `redact()` when an argument contains a secret:
 ```php
 Shell::redact($token)->run(['curl', '-H', "Authorization: Bearer {$token}", $url]);
@@ -217,7 +262,7 @@ The value is replaced with `********` in logged commands, `Shell::output()`, and
 
 <br>
 
-## 10. Using a Different Shell <a id="custom-shell"></a>
+## 11. Using a Different Shell <a id="custom-shell"></a>
 Use `shell()` to choose the shell that runs the command:
 ```php
 Shell::shell(['bash', '-c'])->run('echo {1..5}');
@@ -228,7 +273,7 @@ Array commands are escaped for `sh`, `bash`, `dash`, `ksh`, and `zsh`.  Other sh
 
 <br>
 
-## 11. Scripts <a id="scripts"></a>
+## 12. Scripts <a id="scripts"></a>
 Keep scripts for your project in `app/Scripts`.  Create one with the `make:script` command:
 ```bash
 php console make:script backup.sh
@@ -253,7 +298,7 @@ Things to know:
 
 <br>
 
-## 12. Testing <a id="testing"></a>
+## 13. Testing <a id="testing"></a>
 
 ### A. Faking Commands <a id="fake"></a>
 Use `Shell::fake()` in your tests so that commands are not actually run.  Supply the commands you expect along with a response for each one.
@@ -272,7 +317,7 @@ Shell::fake([
 |----------|--------|
 | String | Successful command with this output. |
 | Integer | Command with this exit code. |
-| `Shell::response()` | Full control over `output`, `errorOutput`, `exitCode`, and `timedOut`. |
+| `Shell::response()` | Full control over `output`, `errorOutput`, `exitCode`, `timedOut`, and `runningChecks`. |
 | Closure | Receives a `ShellCall` and returns any of the other types. |
 
 How commands are matched:
@@ -282,6 +327,11 @@ How commands are matched:
 - The first match is used, so place specific patterns before general ones.
 
 A command that does not match any pattern throws an exception.  This prevents a test from running a real command by accident.  Use `'*' => ''` as the last pattern to allow every command.
+
+Commands that use `start()` are finished right away.  Use `runningChecks` to set how many times `running()` returns true first:
+```php
+Shell::fake(['ffmpeg *' => Shell::response(runningChecks: 3)]);
+```
 
 Test classes that extend `ApplicationTestCase` stop faking automatically after each test.  If your class extends PHPUnit's `TestCase`, call `Shell::restore()`.  The same applies if you override `tearDown()` without calling `parent::tearDown()`.
 ```php
@@ -323,4 +373,4 @@ Shell::assertRan(fn(ShellCall $call) =>
 );
 ```
 
-The `ShellCall` class has the following properties: `command`, `rawCommand`, `display`, `path`, `env`, `input`, `timeout`, `idleTimeout`, `interactive`, and `shell`.
+The `ShellCall` class has the following properties: `command`, `rawCommand`, `display`, `path`, `env`, `input`, `timeout`, `idleTimeout`, `interactive`, `shell`, and `started`.
