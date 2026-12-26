@@ -11,9 +11,9 @@ nav_order: 4
 2. [asset](#asset)
 3. [documentTitle](#document-title)
 4. [env](#env)
-4. [profileImg](#profile-img)
-5. [redirect](#redirect)
-6. [route](#route)
+5. [profileImg](#profile-img)
+6. [redirect](#redirect)
+7. [route](#route)
 
 <br>
 
