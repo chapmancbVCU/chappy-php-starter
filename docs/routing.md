@@ -52,7 +52,7 @@ HomeController::index()
 - Method names in controllers map 1:1 with URL segments.
 - Additional URL segments are passed as arguments to the controller method.
 
-> ⚠️ **Don't name a controller after a folder in your project root.**  Routing only happens when the web server passes the request to `index.php`.  If the URL matches a real file or directory, the server serves it directly and the router never runs.  For example, a `DatabaseController` would break at `/database/migrations`, because `database/migrations/` is a real directory.  On Apache, the starter's `.htaccess` also skips routing for any URL that begins with `config`, `public`, `vendor`, `core`, `src`, `database`, `resources`, `storage`, `tests`, or `node_modules`.  Avoid controller names that match those folders or any other folder in your project root.
+> 📝 Only certain files can be downloaded directly, such as those in `public/`.  See [Files Browsers Can Download](directory_structure#browser-files).  Every other request goes to the router, even when the URL matches a file or directory in your project.  Avoid controllers named `Public`, `Resources`, `Storage`, `Vendor`, or `Node_modules`, since some URLs that begin with those names are for files.
 
 <br>
 

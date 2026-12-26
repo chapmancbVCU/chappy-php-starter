@@ -1,17 +1,30 @@
 RewriteEngine On
 
-# Ensure Apache serves static files (CSS, JS, images, fonts) directly
+# Only the files allowed below can be downloaded.  Every other request goes to 
+# index.php, so private files such as .env, logs, and databases are never served.
+# If you store files for the browser somewhere else, add a rule for them here, in 
+# server.php, and in your Nginx configuration if you use it.
+
+# The entry point for the application
+RewriteRule ^index\.php(/|$) - [L]
+
+# Any file in a public directory, except hidden files and PHP
 RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule \.(css|js|png|jpg|jpeg|gif|svg|ico|woff2|woff|ttf|eot)$ - [L]
+RewriteCond $0 !(^|/)\.|\.(php\d*|phtml|phar|phps)(/|$) [NC]
+RewriteRule ^(public|storage/app/public)/.+$ - [L]
 
-# Serve Doctum API documentation from resources/views/api-docs/
-RewriteRule ^api-docs/(.*)$ resources/views/api-docs/$1 [L]
+# CSS, JavaScript, images, and fonts for the application and its packages
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond $0 !(^|/)\.|\.(php\d*|phtml|phar|phps)/ [NC]
+RewriteRule ^(resources|vendor|node_modules)/.+\.(css|js|mjs|map|png|jpg|jpeg|gif|svg|webp|ico|woff2|woff|ttf|eot)$ - [L]
 
-# Ensure /docs/ automatically serves index.html
-RewriteRule ^docs/?$ resources/views/docs/content/index.html [L]
+# Profile images
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^storage/app/private/profile_images/user_\d+/[^/]+\.(png|jpg|jpeg|gif|webp)$ - [L,NC]
+
+# Files that browsers, search engines, and certificate providers look for
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(favicon\.ico|robots\.txt|sitemap\.xml|\.well-known/[\w-]+(/[\w-]+)*(\.(json|txt))?)$ - [L]
 
 # Handle all other requests using Router.php
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond $1 !^(config|public|vendor|core|src|database|resources|storage|tests|node_modules|robots\.txt)
 RewriteRule ^(.+)$ index.php/$1 [L]

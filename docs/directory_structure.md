@@ -8,6 +8,7 @@ nav_order: 10
 ## Table of contents
 1. [Overview](#overview)
 2. [Directory Descriptions](#descriptions)
+3. [Files Browsers Can Download](#browser-files)
 
 <br>
 
@@ -131,3 +132,24 @@ Used to store uploaded files and logs:
 
 `composer.json` / `package.json`
 - Define PHP and JavaScript dependencies respectively.
+
+<br>
+
+## 3. Files Browsers Can Download <a id="browser-files"></a>
+Your web server's root is the project directory, so only the files below can be downloaded.  Every other request goes to your application.  This protects private files such as `.env`, logs, databases, and backups.
+
+| Location | Files |
+|----------|-------|
+| `public/` and `storage/app/public/` | Everything except PHP and hidden files |
+| `resources/`, `vendor/`, and `node_modules/` | CSS, JavaScript, images, and fonts |
+| `storage/app/private/profile_images/` | Images |
+| Project root | `favicon.ico`, `robots.txt`, and `sitemap.xml` |
+
+`index.php` is the only PHP file that can be run from a browser.
+
+These rules are in 3 places:
+- `.htaccess` for Apache
+- `server.php` for `php console serve`
+- Your server configuration for Nginx.  See the [LEMP guide](lemp).
+
+If your application stores files for the browser in another directory, move them to `storage/app/public/` or add that directory to the rules.  Never allow a directory that contains private files.

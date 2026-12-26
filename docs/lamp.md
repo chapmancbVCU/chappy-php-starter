@@ -607,6 +607,16 @@ http://<your_ip_address>
 ```
 <br>
 
+> 🔒 **Check that private files are blocked.**  Run these from any computer that can reach your site.  You should not see your settings, a log, or JSON:
+> ```sh
+> curl -L http://my-app.local/.env
+> curl -L http://my-app.local/storage/logs/app.log
+> curl -L http://my-app.local/composer.json
+> ```
+> See [Files Browsers Can Download](directory_structure#browser-files) if your application stores files for the browser in another directory.
+
+> ⚠️ The rules that protect these files are in `.htaccess`, so `AllowOverride All` is required.
+
 ## 11. Troubleshooting <a id="troubleshooting"></a>
 ### A. Database Issues
 - **ERROR 1819 (HY000) during phpMyAdmin installation**: Your password does not meet MySQL's VALIDATE PASSWORD policy. Use a stronger password, or remove the component:

@@ -332,25 +332,50 @@ server {
     # Must be at least as large as PHP's post_max_size (Section 6E)
     client_max_body_size 10M;
 
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
     location = /favicon.ico { access_log off; log_not_found off; }
     location = /robots.txt  { access_log off; log_not_found off; }
 
     error_page 404 /index.php;
 
-    location ~ \.php$ {
+    # Only the files allowed below can be downloaded.  Every other request goes to
+    # index.php, so private files such as .env, logs, and databases are never served.
+    location / {
+        rewrite ^ /index.php last;
+    }
+
+    # Certificate providers such as Let's Encrypt
+    location ^~ /.well-known/ {
         try_files $uri =404;
+    }
+
+    # Hidden files and PHP files are never served
+    location ~* /\.|\.(php\d*|phtml|phar|phps)$ {
+        rewrite ^ /index.php last;
+    }
+
+    # Any other file in a public directory
+    location ~ ^/(public|storage/app/public)/ {
+        try_files $uri =404;
+    }
+
+    # CSS, JavaScript, images, and fonts for the application and its packages
+    location ~ ^/(resources|vendor|node_modules)/.+\.(css|js|mjs|map|png|jpg|jpeg|gif|svg|webp|ico|woff2|woff|ttf|eot)$ {
+        try_files $uri =404;
+    }
+
+    # Profile images
+    location ~* ^/storage/app/private/profile_images/user_\d+/[^/]+\.(png|jpg|jpeg|gif|webp)$ {
+        try_files $uri =404;
+    }
+
+    location = /sitemap.xml { try_files $uri /index.php; }
+
+    # The only PHP file that can be run
+    location = /index.php {
         include fastcgi_params;
         fastcgi_pass unix:/run/php/php<version>-fpm.sock;   # e.g. php8.4-fpm.sock
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-    }
-
-    location ~ /\.(?!well-known).* {
-        deny all;
     }
 }
 ```
@@ -386,25 +411,50 @@ server {
     # Must be at least as large as PHP's post_max_size (Section 6E)
     client_max_body_size 10M;
 
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
     location = /favicon.ico { access_log off; log_not_found off; }
     location = /robots.txt  { access_log off; log_not_found off; }
 
     error_page 404 /index.php;
 
-    location ~ \.php$ {
+    # Only the files allowed below can be downloaded.  Every other request goes to
+    # index.php, so private files such as .env, logs, and databases are never served.
+    location / {
+        rewrite ^ /index.php last;
+    }
+
+    # Certificate providers such as Let's Encrypt
+    location ^~ /.well-known/ {
         try_files $uri =404;
+    }
+
+    # Hidden files and PHP files are never served
+    location ~* /\.|\.(php\d*|phtml|phar|phps)$ {
+        rewrite ^ /index.php last;
+    }
+
+    # Any other file in a public directory
+    location ~ ^/(public|storage/app/public)/ {
+        try_files $uri =404;
+    }
+
+    # CSS, JavaScript, images, and fonts for the application and its packages
+    location ~ ^/(resources|vendor|node_modules)/.+\.(css|js|mjs|map|png|jpg|jpeg|gif|svg|webp|ico|woff2|woff|ttf|eot)$ {
+        try_files $uri =404;
+    }
+
+    # Profile images
+    location ~* ^/storage/app/private/profile_images/user_\d+/[^/]+\.(png|jpg|jpeg|gif|webp)$ {
+        try_files $uri =404;
+    }
+
+    location = /sitemap.xml { try_files $uri /index.php; }
+
+    # The only PHP file that can be run
+    location = /index.php {
         include fastcgi_params;
         fastcgi_pass unix:/run/php-fpm/www.sock;
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-    }
-
-    location ~ /\.(?!well-known).* {
-        deny all;
     }
 }
 ```
@@ -428,14 +478,14 @@ sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Create a test file:
+Create a test file.  It must be named `index.php` because this configuration does not run any other PHP file:
 ```sh
-echo "<?php phpinfo(); ?>" | sudo tee /var/www/my-app/info.php
+echo "<?php phpinfo(); ?>" | sudo tee /var/www/my-app/index.php
 ```
 
 Open in a browser:
 ```rust
-http://localhost/info.php
+http://localhost/
 ```
 
 Remove the temporary directory after testing (the real project is moved here in Section 10):
@@ -762,6 +812,14 @@ Your project should now be accessible at:
 http://<your_ip_address>
 ```
 <br>
+
+> 🔒 **Check that private files are blocked.**  Run these from any computer that can reach your site.  You should not see your settings, a log, or JSON:
+> ```sh
+> curl -L http://my-app.local/.env
+> curl -L http://my-app.local/storage/logs/app.log
+> curl -L http://my-app.local/composer.json
+> ```
+> See [Files Browsers Can Download](directory_structure#browser-files) if your application stores files for the browser in another directory.
 
 ## 11. Troubleshooting <a id="troubleshooting"></a>
 ### A. Database Issues
