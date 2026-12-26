@@ -11,6 +11,7 @@ nav_order: 4
 2. [asset](#asset)
 3. [documentTitle](#document-title)
 4. [env](#env)
+4. [profileImg](#profile-img)
 5. [redirect](#redirect)
 6. [route](#route)
 
@@ -114,7 +115,18 @@ Returns:
 
 <br>
 
-## 5. `redirect()` <a id="redirect"></a>
+## 5. `profileImg()` <a id="profile-img"></a>
+Retrieves publicly available profile image. 
+
+Parameter:
+-  `path` The path to the profile image.
+
+Returns:
+- The full path to the profile image.
+
+<br>
+
+## 6. `redirect()` <a id="redirect"></a>
 Redirects users to a page when API requests are used.  PHP redirect will not work in these cases.
 
 Parameter:
@@ -122,7 +134,7 @@ Parameter:
 
 <br>
 
-## 6. `route()` <a id="route"></a>
+## 7. `route()` <a id="route"></a>
 Redirects a user to a view using dot notation.
 
 Parameters:
