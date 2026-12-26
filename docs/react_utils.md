@@ -107,7 +107,7 @@ The supported variables are as follows:
 
 Parameters:
 - `key` - Environment variable key.
--  `fallback` - The default value to return if the key is not found.
+- `fallback` - The default value to return if the key is not found.
 
 Returns:
 - The value of the environment variable or the default value.
