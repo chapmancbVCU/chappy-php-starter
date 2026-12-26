@@ -34,6 +34,8 @@ has_children: true
   * F. [count and lastID](#count-lastid)
   * G. [find, findFirst, and findTotal](#find-methods)
   * H. [valueExistsInColumn](#value-exists)
+7. [Backups](#backup)
+  * A. [Restoring a Backup](#restore)
 
 <br>
 
@@ -823,3 +825,41 @@ Returns:
 
 ### H. `valueExistsInColumn()` <a id="value-exists"></a>
 Checks if a value exists inside a JSON or string column. Compatible with both MySQL (uses `JSON_CONTAINS`) and SQLite (uses `LIKE`).
+
+<br>
+
+## 7. Backups <a id="backup"></a>
+Use the following command to create a compressed backup of the database your application uses:
+```bash
+php console db:backup
+```
+
+| Option | Description |
+|--------|-------------|
+| `--keep=<number>` | Number of backups to keep for this database.  Older ones are deleted after a new backup is created. |
+| `--path=<directory>` | Directory for the backup.  The default is `storage/app/private/backups`. |
+
+MySQL, MariaDB, and SQLite are supported.  MySQL and MariaDB require `mysqldump` or `mariadb-dump`, and all of them require `bash` and `gzip`.  Your application can continue to run during a backup.
+
+If the backup fails, the command exits with a status other than 0 and no file is created.  Existing backups are not changed.
+
+> ⚠️ **Warning:** A backup contains all of your data, including password hashes.  The default directory is ignored by Git and blocked by Apache.  Nginx does not use `.htaccess` files, so use `--path` to save backups outside of your project, or block access to `/storage/app/private/backups/`.
+
+A backup on the same server is lost if the server is lost, so copy your backups to another location.
+
+<br>
+
+### A. Restoring a Backup <a id="restore"></a>
+Restoring replaces the data in the database.  Try it with a different database first to make sure that your backup is good.
+
+For MySQL and MariaDB, restore into an existing database:
+```bash
+gunzip -c <backup>.sql.gz | mysql -u <user> -p <database>
+```
+
+For SQLite, stop your application, and then replace the database file:
+```bash
+gunzip -c <backup>.sqlite.gz > restored.sqlite
+rm -f database/database.sqlite-wal database/database.sqlite-shm
+mv restored.sqlite database/database.sqlite
+```

@@ -9,6 +9,8 @@ nav_order: 3
 ## Table of contents
 1. [Overview](#overview)
 2. [Running Commands](#running-commands)
+    * A. [Connecting Commands](#pipe)
+    * B. [Saving Output to a File](#save-to)
 3. [Options](#options)
 4. [Working With Results](#results)
 5. [Handling Failures](#failures)
@@ -88,6 +90,39 @@ Shell::run(['npm', 'install'], function(string $type, string $text): void {
 
 <br>
 
+### A. Connecting Commands <a id="pipe"></a>
+Use `pipe()` to send the output of each command to the next one.  Each command must be an array.
+```php
+$result = Shell::pipe([
+    ['cat', $logFile],
+    ['grep', 'ERROR'],
+    ['sort']
+]);
+```
+
+The result is only successful if every command is successful, and the failure message lists the ones that failed.  With a string such as `'mysqldump shop | gzip'`, only the last command is checked, so a failed backup can look like it worked.
+
+Some programs fail for reasons that aren't errors.  For example, `grep` has an exit code of 1 when nothing matches, and a command can fail if the next one, such as `head`, stops reading early.
+
+<br>
+
+### B. Saving Output to a File <a id="save-to"></a>
+Use `saveTo()` before `run()` or `pipe()` to send output directly to a file.  It works for output of any size, since the output is never loaded into PHP.
+```php
+Shell::saveTo('/srv/reports/errors.gz')
+    ->pipe([['grep', 'ERROR', $logFile], ['gzip']])
+    ->throw();
+```
+
+- The file is only created or replaced if the command is successful.
+- The directory must exist.
+- Only the user that ran the command can read the file.  Use the second parameter to change this, such as `saveTo($path, 0644)`.
+- `output()` is empty since the output is in the file.
+
+Both functions require `bash`, and can't be combined with `shell()`, `expect()`, or `interactive()`.  `saveTo()` also can't be used with `start()`.
+
+<br>
+
 ## 3. Options <a id="options"></a>
 Options can be chained in any order before calling `run()`.
 
@@ -109,6 +144,7 @@ $result = Shell::path('/srv/media')
 | `expect($pattern, $answer, $secret)` | Answers a prompt.  See [Answering Prompts](#expect). |
 | `interactive()` | Connects the command to the terminal.  See [Interactive Commands](#interactive). |
 | `quiet()` | Turns off logging of the command. |
+| `saveTo($path, $permissions)` | Saves output to a file.  See [Saving Output to a File](#save-to). |
 | `redact(...$values)` | Hides values in logs and messages.  See [Protecting Secrets](#redact). |
 | `shell($shellWrapper)` | Uses a different shell.  See [Using a Different Shell](#custom-shell). |
 
@@ -366,6 +402,7 @@ How commands are matched:
 - `*` matches any text.  Every other character must match exactly.
 - The pattern must match the entire command.
 - Arrays are joined with spaces, so `['git', 'push']` is matched as `git push`.
+- Commands for `pipe()` are joined with ` | `, such as `mysqldump * | gzip`.
 - The first match is used, so place specific patterns before general ones.
 
 A command that does not match any pattern throws an exception.  This prevents a test from running a real command by accident.  Use `'*' => ''` as the last pattern to allow every command.
@@ -374,6 +411,8 @@ Commands that use `start()` are finished right away.  Use `runningChecks` to set
 ```php
 Shell::fake(['ffmpeg *' => Shell::response(runningChecks: 3)]);
 ```
+
+When `saveTo()` is used, the output of a successful response is written to the file.
 
 Prompts are not answered when a command is faked.  The patterns and answers set with `expect()` are available from the `expects` property of `ShellCall`.
 

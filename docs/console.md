@@ -151,6 +151,7 @@ php console
 
 | Command | Description | Arguments |
 |:-------:|-------------|-----------|
+| [`db:backup`](database_operations#backup) | Creates a compressed backup of the database | [`--keep`](database_operations#backup), <br>[`--path`](database_operations#backup) |
 | [`migrate`](database_operations#overview) | Runs a Database Migration | [`--seed`](database_operations#overview), <br>[`--seeder`](database_operations#overview)|
 | [`migrate:drop:all`](database_operations#drop-all) | Drops all database tables | |
 | [`migrate:fresh`](database_operations#migrate-fresh) | Drops all tables and performs migration | [`--seed`](database_operations#migrate-fresh), <br>[`--seeder`](database_operations#migrate-fresh)|
