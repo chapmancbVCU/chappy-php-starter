@@ -116,4 +116,39 @@ class RunningShellTest extends TestCase {
         $this->assertFalse($process->running());
         $this->assertTrue($process->wait()->timedOut());
     }
+
+    public function test_wait_until_output_appears(): void {
+        $process = Shell::quiet()->start(['sh', '-c', 'echo starting; sleep 0.3; echo Listening >&2; sleep 10']);
+
+        $this->assertTrue($process->waitUntil('/listening/i', 5));
+        $this->assertTrue($process->running());
+        $this->assertSame("starting\n", $process->latestOutput());
+        $process->stop();
+    }
+
+    public function test_wait_until_accepts_closure(): void {
+        $process = Shell::quiet()->start(['sh', '-c', 'echo one; sleep 0.2; echo two; sleep 10']);
+        $this->assertTrue($process->waitUntil(fn($shell) => substr_count($shell->output(), "\n") === 2, 5));
+        $process->stop();
+    }
+
+    public function test_wait_until_time_limit_leaves_command_running(): void {
+        $process = Shell::quiet()->start(['sleep', '10']);
+        $this->assertFalse($process->waitUntil('/ready/', 0.3));
+        $this->assertTrue($process->running());
+        $process->stop();
+    }
+
+    public function test_wait_until_command_finishes_first(): void {
+        $this->assertFalse(Shell::quiet()->start(['sh', '-c', 'echo failed; exit 1'])->waitUntil('/ready/', 5));
+        $this->assertTrue(Shell::quiet()->start(['echo', 'ready'])->waitUntil('/ready/', 5));
+        $this->assertFalse(Shell::quiet()->timeout(0.3)->start(['sleep', '10'])->waitUntil('/ready/'));
+    }
+
+    public function test_wait_until_works_with_fake(): void {
+        Shell::fake(['serve' => Shell::response('ready', runningChecks: 3)]);
+        $process = Shell::quiet()->start(['serve']);
+        $this->assertTrue($process->waitUntil('/ready/'));
+        $this->assertTrue($process->running());
+    }
 }

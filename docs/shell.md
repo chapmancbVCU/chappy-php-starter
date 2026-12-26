@@ -14,6 +14,7 @@ nav_order: 3
 5. [Handling Failures](#failures)
 6. [Displaying Output](#output)
 7. [Interactive Commands](#interactive)
+    * A. [Answering Prompts](#expect)
 8. [Running in the Background](#background)
 9. [Environment Variables](#env)
 10. [Protecting Secrets](#redact)
@@ -105,6 +106,7 @@ $result = Shell::path('/srv/media')
 | `timeout($seconds)` | Sets the time limit.  The default is 60 seconds. |
 | `forever()` | Removes the time limit. |
 | `idleTimeout($seconds)` | Stops the command when it goes too long without producing output. |
+| `expect($pattern, $answer, $secret)` | Answers a prompt.  See [Answering Prompts](#expect). |
 | `interactive()` | Connects the command to the terminal.  See [Interactive Commands](#interactive). |
 | `quiet()` | Turns off logging of the command. |
 | `redact(...$values)` | Hides values in logs and messages.  See [Protecting Secrets](#redact). |
@@ -126,6 +128,7 @@ The `run()` function returns a `ShellResult`.
 | `exitCode()` | The exit code.  This is not meaningful when `timedOut()` is true. |
 | `status()` | `Command::SUCCESS` or `Command::FAILURE`. |
 | `duration()` | How long the command ran in seconds. |
+| `unansweredPrompt()` | The prompt a command was likely waiting on when it timed out, or null.  See [Answering Prompts](#expect). |
 | `command()` | The command, with redacted values hidden. |
 | `failureMessage($maxLines)` | The reason for a failure followed by the last 20 lines from both STDOUT and STDERR.  Use `null` for all lines. |
 
@@ -194,6 +197,35 @@ Output goes directly to the terminal, so `output()` and `errorOutput()` are empt
 
 <br>
 
+### A. Answering Prompts <a id="expect"></a>
+Use `expect()` to answer prompts automatically.  Supply a regular expression for the prompt and the answer to send when it appears.
+```php
+Shell::expect('/Project name:/', 'demo')
+    ->expect('/Overwrite.*\[y\/N\]/', 'y')
+    ->expect('/Password:/', $password, secret: true)
+    ->idleTimeout(10)
+    ->run(['./install.sh'])
+    ->throw();
+```
+
+Use a closure when the answer isn't known ahead of time.  It is only called if the prompt appears, and the time it takes does not count towards timeouts.
+```php
+Shell::expect('/password:/i', fn() => $this->question()->secret()->ask('Server password'), secret: true)
+    ->run(['ssh', 'example.com', 'uptime']);
+```
+
+Things to know:
+- **Each answer is used once**, so a rejected password isn't sent again.  If a prompt repeats, call `expect()` for each time it appears.
+- Prompts can appear in any order, and answers for prompts that never appear are ignored.
+- A prompt without an answer waits until the command times out.  Use `idleTimeout()` to stop sooner.  The failure message and `unansweredPrompt()` include the prompt.
+- Set `secret` to true to hide an answer in logs and messages, the same as `redact()`.
+- Questions asked with `FrameworkQuestion` end with `>`, so `/Name\s+>/` matches `ask('Name')`.  For `choice()`, match the last option in the list.
+- It requires Linux with `bash` and `setsid`, and can't be combined with `input()`, `interactive()`, or `start()`.
+
+The wording of prompts can change between versions of a program.  When a command has an option to skip prompts, such as `--no-interaction` or `-y`, use that instead.
+
+<br>
+
 ## 8. Running in the Background <a id="background"></a>
 The `run()` function waits for a command to finish.  Use `start()` to continue with other work while it runs.  This allows you to report progress, cancel a command, or run several at once.
 
@@ -215,6 +247,7 @@ The options from this guide can be used before `start()`.  It returns a `Running
 | `running()` | True while the command is running. |
 | `wait()` | Waits for the command to finish and returns its `ShellResult`. |
 | `stop($gracePeriod)` | Stops the command and returns its `ShellResult`.  The command has 10 seconds to exit on its own by default. |
+| `waitUntil($condition, $seconds)` | Waits until the command is ready.  See below. |
 | `latestOutput()` | Text written to STDOUT since the last call. |
 | `latestErrorOutput()` | Text written to STDERR since the last call. |
 | `output()` | All text written to STDOUT so far. |
@@ -227,6 +260,15 @@ To run several commands at once, start all of them before you wait:
 ```php
 $processes = array_map(fn($file) => Shell::start(['gzip', $file]), $files);
 foreach($processes as $process) $process->wait()->throw();
+```
+
+Use `waitUntil()` to continue once a command is ready, such as a server that needs time to start.  Supply a regular expression to find in the output, or a closure that returns true when ready.  It returns false if the time limit is reached or the command finishes first.  The command keeps running when the time limit is reached.
+```php
+$server = Shell::forever()->start(['npm', 'run', 'dev']);
+if(!$server->waitUntil('/ready in/', 30)) {
+    Shell::output($server->stop());
+    return Command::FAILURE;
+}
 ```
 
 Things to know:
@@ -332,6 +374,8 @@ Commands that use `start()` are finished right away.  Use `runningChecks` to set
 ```php
 Shell::fake(['ffmpeg *' => Shell::response(runningChecks: 3)]);
 ```
+
+Prompts are not answered when a command is faked.  The patterns and answers set with `expect()` are available from the `expects` property of `ShellCall`.
 
 Test classes that extend `ApplicationTestCase` stop faking automatically after each test.  If your class extends PHPUnit's `TestCase`, call `Shell::restore()`.  The same applies if you override `tearDown()` without calling `parent::tearDown()`.
 ```php

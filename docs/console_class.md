@@ -104,7 +104,7 @@ Parameters:
 - `bool $defaultNone` - When set to true user will have to specify  all validators.  Default value is false.  When false the validators you supply are appended to list of default validators.
 
 Returns:
-- `mixed` - The user response.
+- `string` - The user response.  If the response is blank, the command exits with a status of `Command::FAILURE`.
 
 Example:
 ```php

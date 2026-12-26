@@ -35,7 +35,7 @@ Parameters:
 - `string|bool|int|float|null $default` - The default value if the user does not provide an answer.
 
 Returns:
-- `mixed` - The user answer.  Null is returned if there is a timeout set and input is not received within set amount of time.
+- `mixed` - The user answer.  If a timeout is set and there is no answer in time, the command exits with a status of `Command::FAILURE`.
 
 Throws:
 - `FrameworkException` An an exception is thrown for the following two cases:
@@ -122,6 +122,8 @@ Example:
 ```php
 $response = $question->timeout(30)->ask($message);
 ```
+
+The command exits with a status of `Command::FAILURE` when there is no answer in time.  The timeout only works in a terminal and not when input is piped to the command.
 
 <br>
 
