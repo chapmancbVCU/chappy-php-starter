@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dfc93b5798cb03a70073a23270a4cc4d",
+    "content-hash": "10205fd7727dbc2ff665ee0d4db34529",
     "packages": [
         {
             "name": "brick/math",
@@ -142,11 +142,17 @@
         },
         {
             "name": "chappy-php/chappy-php-framework",
-            "version": "dev-main",
+            "version": "v4.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/chapmancbVCU/chappy-php-framework.git",
+                "reference": "dbc1ad1dc1eb4eaa232ab3d0ac58c30042c9423c"
+            },
             "dist": {
-                "type": "path",
-                "url": "../chappy-php-framework",
-                "reference": "fe11c3765347107818db51e6dd1d8fd3a256ad0c"
+                "type": "zip",
+                "url": "https://api.github.com/repos/chapmancbVCU/chappy-php-framework/zipball/dbc1ad1dc1eb4eaa232ab3d0ac58c30042c9423c",
+                "reference": "dbc1ad1dc1eb4eaa232ab3d0ac58c30042c9423c",
+                "shasum": ""
             },
             "require": {
                 "composer": "*",
@@ -177,24 +183,14 @@
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Chappy\\": "src/",
                     "Core\\": "src/core/",
+                    "Chappy\\": "src/",
                     "Console\\": "src/Console/",
-                    "Console\\Commands\\": "src/Console/Commands/",
-                    "Console\\Helpers\\": "src/Console/Helpers/"
+                    "Console\\Helpers\\": "src/Console/Helpers/",
+                    "Console\\Commands\\": "src/Console/Commands/"
                 }
             },
-            "scripts": {
-                "analyse": [
-                    "phpstan analyse --memory-limit=1G"
-                ],
-                "build-docs": [
-                    "/Applications/XAMPP/xamppfiles/bin/php src/api-docs/doctum.phar update src/api-docs/doctum.php -v"
-                ],
-                "post-install-cmd": [
-                    "@php src/scripts/setup.php"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -205,10 +201,11 @@
                 }
             ],
             "description": "A lightweight and extensible PHP MVC framework.",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "support": {
+                "issues": "https://github.com/chapmancbVCU/chappy-php-framework/issues",
+                "source": "https://github.com/chapmancbVCU/chappy-php-framework/tree/v4.4.0"
+            },
+            "time": "2026-12-26T20:29:13+00:00"
         },
         {
             "name": "doctrine/inflector",
@@ -5640,9 +5637,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "chappy-php/chappy-php-framework": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
