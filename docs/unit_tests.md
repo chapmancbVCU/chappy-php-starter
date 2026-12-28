@@ -682,7 +682,7 @@ class RESTfulPatchTest extends ApplicationTestCase {
         $this->assertSame(1, (int) $new->is_home, 'Expected selected favorite to be set as home.');
 
         // Cleanup override so it doesn't leak into other tests
-        JsonResponse::setRawInputOverride();
+        FavoritesController::setRawInputOverride();
     }
 }
 ```
@@ -897,7 +897,7 @@ This simulates an empty file upload, which is sufficient for passing validation 
 
 **enableJsonTestingMode**
 
-Set JsonResponse::$testing to true so we can test responses.
+Prevents JSON responses from sending headers or ending the test run.  The `json()` and `routeJson()` functions call this for you.
 
 <br>
 

@@ -135,6 +135,7 @@ php console
 | [`make:model`](models#overview) | Generates a new model file | [`--upload`](uploads#model-setup) |
 | [`make:notification`](notifications#writing-a-notification) | Generates a new notification class | [`--channels`](notifications#notification-class) |
 | [`make:provider`](events#make-provider) | Generates a new event service provider class | |
+| [`make:schedule`](schedule#create) | Generates the class that defines scheduled tasks | |
 | [`make:script`](shell#scripts) | Generates a new script in `app/Scripts` | [`--category`](shell#scripts) |
 | [`make:seeder`](database_seeders#seeder-class) | Creates a new database seeder class | [`--factory`](database_seeders#seeder-class) |
 | [`make:service`](services#user-services) | Generates a new service class | |
@@ -213,6 +214,8 @@ Each of these commands can accept the following flags:
 |:-------:|-------------|-----------|
 | [`log:clear`](debugging_and_logs#clear-logs) | Deletes existing log file | |
 | [`log:show`](debugging_and_logs#show-logs) | Shows tail end contents of a log file | `--number`, <br>`--wait` |
+| [`schedule:list`](schedule#checking) | Lists scheduled tasks and when they run | |
+| [`schedule:run`](schedule#cron) | Runs the scheduled tasks that are due | [`--task`](schedule#checking) |
 | [`script:run`](shell#scripts) | Runs a script from `app/Scripts` | [`--category`](shell#scripts), <br>[`--param`](shell#scripts) |
 | `tools:rm-profile-images` | Removes all profile images | |
 | `dev:composer` | Deploys development scripts for switching between local and remote framework repo.  Use `--win` flag to generate `.bat` version of file. | `--win` |
