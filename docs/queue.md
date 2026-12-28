@@ -14,8 +14,9 @@ nav_order: 20
 6. [Starting the Worker](#worker)
 7. [Job Lifecycle](#lifecycle)
 8. [Failed Jobs](#failed-jobs)
-9. [Queue Table Migration](#migration)
-10. [Bonus: Dispatch Helper (Optional)](#bonus)
+9. [Interrupted Jobs](#interrupted)
+10. [Queue Table Migration](#migration)
+11. [Bonus: Dispatch Helper (Optional)](#bonus)
 
 <br>
 
@@ -33,6 +34,7 @@ Use queues to defer time-consuming work like emails, notifications, and data pro
 - Max attempt limits and backoff strategies
 - Job scaffolding via CLI
 - Graceful shutdown handling
+- Jobs start again if the worker is killed or the server loses power
 - Fully integrated CLI worker (`queue:worker`)
 
 <br>
@@ -135,6 +137,7 @@ Edit your queue configuration in the `.env` file:
 ```rust
 QUEUE_DRIVER='database'     # or 'redis'
 MAX_ATTEMPTS=3
+MAX_INTERRUPTIONS=3          # Times a job is started again after its worker is killed
 REDIS_HOST='127.0.0.1'
 REDIS_PORT='6379'
 ```
@@ -179,13 +182,50 @@ If a job fails:
 
 Any exception thrown by `handle()` counts as a failure.  The worker logs the message and continues with the next job.
 
-If you stop a worker with `Ctrl+C` or `SIGTERM`, the unfinished job is returned to the queue and starts over when a worker is available.  A job stays reserved if the worker is killed with `SIGKILL` or the server loses power.
+If you stop a worker with `Ctrl+C` or `SIGTERM`, the unfinished job is returned to the queue and starts over when a worker is available.
 
 > ⚠️ **Note:** Retries require the `database` driver.  Failed jobs are not retried when using Redis.
 
 <br>
 
-## 9. Queue Table Migration <a id="migration"></a>
+## 9. Interrupted Jobs <a id="interrupted"></a>
+A job is interrupted when its worker is killed, runs out of memory, or the server loses power.  Workers look for these jobs when they start and every 30 seconds while they wait for work, and make them available again.
+
+- The job starts over from the beginning, so `handle()` must be able to run more than once.  For example, delete files from an earlier attempt first.
+- This does not count as an attempt since the job did not fail.  A job that is interrupted more than `MAX_INTERRUPTIONS` times is marked as failed, because it may be the reason that the worker stops.
+- A long job is never started twice.  The worker locks a file in `storage/cache/queue` while a job runs, and the operating system removes the lock when the worker stops.
+- If the job started other processes, it does not start again until they have also stopped.
+
+The user that runs the worker must be able to write to `storage/cache/queue`.  If the worker displays "Unable to create a file", fix the permissions.  This example is for a worker that runs as `www-data`:
+```bash
+mkdir -p storage/cache/queue
+sudo chown www-data:www-data storage/cache/queue
+```
+
+### A. Checking Jobs
+List jobs that were started and have not finished:
+```bash
+php console queue:reserved
+```
+
+| Status | Meaning |
+|--------|---------|
+| `running` | A worker is running the job. |
+| `interrupted` | The worker stopped.  The job starts again when a worker is available. |
+| `other server` | The job was started by a different server or copy of the project.  Only workers there can start it again. |
+| `unknown` | There is no lock, such as for a job from version 4.7.0 or earlier. |
+
+### B. Releasing a Job
+You only need this for jobs with a status of `other server` or `unknown`.  Make sure that the job has stopped, and then use its ID:
+```bash
+php console queue:release 15 --force
+```
+
+> ⚠️ **Note:** This feature requires the `database` driver.  With Redis, a job is lost if the worker is killed.
+
+<br>
+
+## 10. Queue Table Migration <a id="migration"></a>
 To generate the queue table migration:
 ```bash
 php console queue:migration
@@ -200,7 +240,7 @@ Columns include:
 
 <br>
 
-## 10. Bonus: Dispatch Helper (Optional) <a id="bonus"></a>
+## 11. Bonus: Dispatch Helper (Optional) <a id="bonus"></a>
 While you can use `push()` like this:
 ```php
 $queue->push('emails', $job->toPayload());

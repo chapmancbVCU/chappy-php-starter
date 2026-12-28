@@ -192,6 +192,8 @@ Each of these commands can accept the following flags:
 | Command | Description | Arguments |
 |:-------:|-------------|-----------|
 | [`queue:migration`](queue#migration) | Creates new migration for queue table | |
+| [`queue:release`](queue#interrupted) | Makes a reserved job available again | [`--force`](queue#interrupted) |
+| [`queue:reserved`](queue#interrupted) | Lists jobs that were started and have not finished | |
 | [`queue:worker`](queue#worker) | Starts a new queue worker | [`--once`](queue#worker), <br>[`--max`](queue#worker), <br>[`--queue`](queue#worker) |
 
 <br>

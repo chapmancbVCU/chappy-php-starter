@@ -195,6 +195,7 @@ Supports Symfony Mailer DSN format.
 ```bash
 QUEUE_DRIVER=database
 MAX_ATTEMPTS=3
+MAX_INTERRUPTIONS=3
 REDIS_HOST='127.0.0.1'
 REDIS_PORT='6379'
 ```
@@ -202,6 +203,7 @@ REDIS_PORT='6379'
 Controls background job processing.
 - **QUEUE_DRIVER** – database or redis
 - **MAX_ATTEMPTS** – Retry count for failed jobs
+- **MAX_INTERRUPTIONS** – Times a job is started again after its worker is killed
 - **REDIS_HOST / REDIS_PORT** – Redis connection (if enabled)
 
 <br>
