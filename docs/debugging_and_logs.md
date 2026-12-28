@@ -115,6 +115,21 @@ sudo chown ${user}:${user} -R /storage/logs
 
 <br>
 
+<a id="show-logs"></a>
+To show the tail end contents of a log file run:
+```sh
+php console log:show
+```
+
+Use the `--number` (`-N`) flag to show a specific number of lines before the end of the file.  The default value is 10.
+```sh
+php console log:show -N 5
+```
+
+Use the `--wait` (`-w`) flag to make the console wait for continuous output.  Press `CTRL + C` to exit.
+
+<br>
+
 ## 3. Helper Functions <a id="helpers"></a>
 There are 3 functions in the Global Namespace that are used for debugging.
 
