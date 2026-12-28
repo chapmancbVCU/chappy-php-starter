@@ -210,7 +210,7 @@ Each of these commands can accept the following flags:
 | Command | Description | Arguments |
 |:-------:|-------------|-----------|
 | [`log:clear`](debugging_and_logs#clear-logs) | Deletes existing log file | |
-| `log:show` | Shows contents of a log file | `--number`, <br>`--wait` |
+| [`log:show`](debugging_and_logs#show-logs) | Shows tail end contents of a log file | `--number`, <br>`--wait` |
 | [`script:run`](shell#scripts) | Runs a script from `app/Scripts` | [`--category`](shell#scripts), <br>[`--param`](shell#scripts) |
 | `tools:rm-profile-images` | Removes all profile images | |
 | `dev:composer` | Deploys development scripts for switching between local and remote framework repo.  Use `--win` flag to generate `.bat` version of file. | `--win` |
