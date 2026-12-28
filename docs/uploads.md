@@ -52,7 +52,9 @@ Parameters:
 - `string $mode` - Use Uploads::SINGLE for single file uploads or Uploads::MULTIPLE for multiple file uploads.
 
 Returns:
-- `Uploads|null` - Returns Uploads instance if valid, otherwise null.
+- `Uploads|null` - Returns Uploads instance if valid.  Returns null if no file was sent or if a file is not allowed.
+
+When a file is not allowed, the reason is added to `$model` and `$model` can't be saved during that request.  Only store files when this function returns an Uploads instance.
 
 <br>
 
@@ -88,6 +90,9 @@ Parameters:
 - `string $path` - Directory where file will exist when uploaded.
 - `string $uploadName` - The actual name for the file when uploaded.
 - `string $fileName` - The temporary file name.
+
+Returns:
+- `bool` - True if successful, otherwise false.  Files that failed validation, or have an extension that a server could run, are not stored.
 
 <br>
 
@@ -381,8 +386,9 @@ protected static $allowedFileTypes = [
 <br>
 
 ## 7. Validation <a id="validation"></a>
-Uploads comes built in with two types of validation:
+Uploads comes built in with three types of validation:
 * Allowed file types
+* Safe file extensions
 * Max allowed file size
 <br>
 
@@ -413,6 +419,10 @@ You should guide the user by including the allowed file type in your upload inpu
 ```
 
 By adding the `accept` element to the function's `$inputAttr` array parameter with the accepted file types as values the user can easily select a file without having to sort through all other files in a given directory.
+
+The extension is also checked since a file can contain an image and code at the same time.
+* Extensions that a server or browser could run, such as `php`, `phtml`, `html`, and `js`, are never allowed.
+* The extension for GIF, JPEG, PNG, WebP, BMP, and AVIF images must match the contents of the file.
 <br>
 
 ### B. maxAllowedFileSize <a id="maxAllowedFileSize"></a>
@@ -433,7 +443,7 @@ public static function getMaxAllowedFileSize() {
 <br>
 
 ### C. Missing Required Upload <a id="required"></a>
-The third type of validation is the enforcement of required file upload.  There is a check for single and multiple file uploads that is placed in your controller's action function right after the `csrf` check. 
+The last type of validation is the enforcement of required file upload.  There is a check for single and multiple file uploads that is placed in your controller's action function right after the `csrf` check. 
 
 Single file upload:
 ```php
