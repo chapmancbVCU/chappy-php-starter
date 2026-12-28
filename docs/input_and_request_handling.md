@@ -17,7 +17,7 @@ nav_order: 3
 <br>
 
 ## 1. Overview <a id="overview"></a>
-The `Input` class is the main interface for retrieving and sanitizing user input in Chappy.php. It abstracts away access to `$_GET`, `$_POST`, and `$_REQUEST`, and ensures all input values are properly sanitized before use.
+The `Input` class is the main interface for retrieving user input in Chappy.php. It abstracts away access to `$_GET`, `$_POST`, and `$_REQUEST`.  The `get()` function encodes characters that have a special meaning in HTML, and the `raw()` function returns text as it was typed.
 
 This class is automatically available in controllers as `$this->request`.
 
@@ -53,6 +53,38 @@ The second parameter lists the fields that may be assigned, so sensitive fields 
 
 <br>
 
+### D. Getting Text as It Was Typed <a id="raw"></a>
+`get()` changes `O'Brien & Co` to `O&#039;Brien &amp; Co`.  React displays these codes as text, and saving the form again encodes them a second time.  Use `raw()` when text is used with a React view:
+```php
+$name = $this->request->raw('name');
+$contact->assign($this->request->raw(), Contacts::whiteList, Contacts::WHITELIST);
+```
+
+| When you use `raw()` | What to do |
+|----------------------|------------|
+| React view | Nothing.  React escapes text when it is displayed. |
+| PHP view | Display it with `<?= e($contact->name) ?>`. |
+| Text from TinyMCE in a PHP view | Display it with `<?= safeHtml($contact->notes) ?>`. |
+| Text from TinyMCE in a React view | Use the `SafeHtml` component. |
+| `FormHelper` functions | Nothing.  They escape values. |
+
+> ⚠️ **Without `e()` or `safeHtml()`, a visitor could add a script to a PHP view.**  Check every view that displays a field before you change it to use `raw()`.
+
+- Do not use `raw()` for passwords.  The login feature uses `get()`, so a password that contains a character such as `&` would no longer match.
+- Do not use `raw()` for usernames either, for the same reason.
+
+**Existing records:** Text that is already saved is still encoded.  When you change a field to use `raw()`, decode its existing values one time:
+```php
+foreach(Contacts::find() as $contact) {
+    $contact->name = html_entity_decode($contact->name, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $contact->save();
+}
+```
+
+If a value can still be encoded, use `e($contact->name, false)` so it isn't encoded a second time.
+
+<br>
+
 ## 3. Detecting Request Type <a id="detecting-request-type"></a>
 You can detect which HTTP method was used in the request using these methods:
 ```php
@@ -83,6 +115,7 @@ If the token is invalid or missing, the user is redirected to the restricted tok
 | Method | Description |
 |:------:|-------------|
 | `get($key = null)` | Returns a single sanitized input value or all request inputs as an array |
+| `raw($key = null)` | Returns input as it was typed.  See [Getting Text as It Was Typed](#raw) |
 | `getRequestMethod()` | Returns the HTTP method in uppercase (e.g., `GET`, `POST`, `PUT`) |
 | `isGet()` | Returns `true` if the request method is GET |
 | `isPost()` | Returns `true` if the request method is POST |

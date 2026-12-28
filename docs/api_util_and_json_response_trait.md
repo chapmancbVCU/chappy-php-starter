@@ -466,6 +466,19 @@ If the field does not exist, it returns an empty string `''`.
 
 <br>
 
+#### Getting values as they were sent <a id="raw"></a>
+Use `raw()` to get values without encoding them, such as text that is displayed by React:
+```php
+$title = $this->raw('title');
+$data = $this->raw();
+```
+
+- Numbers, booleans, and null keep their type.  Validate them before you assign them to a model, since assigning null or a number to a `string` property is an error.
+- A field that does not exist is an empty string.
+- Do not use it for usernames and passwords.  See [Getting Text as It Was Typed](input_and_request_handling#raw).
+
+<br>
+
 ### D. `jsonError()` <a id="json-error"></a>
 Sends a standardized error response payload:
 

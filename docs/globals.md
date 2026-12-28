@@ -63,6 +63,17 @@ dump($request);
 <h1>Welcome, <?= e($user['fname']) ?>!</h1>
 ```
 
+Set the second parameter to false for text that may already be encoded, such as text saved using `$this->request->get()`:
+```php
+e('O&#039;Brien', false);
+// Outputs: O&#039;Brien, which the browser displays as O'Brien
+```
+
+For text that contains HTML, such as text from TinyMCE, use `safeHtml()`.  It keeps formatting, links, lists, tables, and images, and removes scripts and styles:
+```php
+<?= safeHtml($this->user->description) ?>
+```
+
 <br>
 
 ### G. `flashMessage()`
