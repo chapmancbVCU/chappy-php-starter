@@ -447,6 +447,7 @@ sudo chown -R your-username:apache /var/www/html/my-app
 sudo find /var/www/html/my-app -type d -exec chmod 755 {} \;
 sudo find /var/www/html/my-app -type f -exec chmod 644 {} \;
 sudo chmod -R 775 /var/www/html/my-app/storage
+sudo chmod 640 /var/www/html/my-app/.env
 ```
 The `storage` directory needs group write access for logs and uploads.
 <br>

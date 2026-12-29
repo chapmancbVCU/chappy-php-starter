@@ -30,7 +30,8 @@ nav_order: 1
     * K. [timeStamps](#timestamps)
     * L. [Validation](#validation)
     * M. [updateWhere](#update-where)
-    * N. [Model Summary](#model-summary)
+    * N. [Setting a Field to Null](#null-fields)
+    * O. [Model Summary](#model-summary)
 4. [Joins](#joins)
 <br>
 
@@ -654,7 +655,22 @@ Queue::updateWhere(
     ['conditions' => 'id = ?', 'bind' => [$jobId]]
 );
 ```
-### N. Model Summary  <a id="model-summary"></a>
+### N. Setting a Field to Null <a id="null-fields"></a>
+Set the property to null and save the record:
+```php
+$user = Users::findById($id);
+$user->description = null;
+$user->save();
+```
+
+- This works for fields that had a value when the record was loaded.  If you used `columns` to load only some fields, the others are not changed.
+- When you create a record, null fields are left out so that the database can use its default values.
+- The column must allow null.  Otherwise, the database reports an error.
+- To leave a field out of an update, use `unset($user->description)` before you call `save()`.
+
+<br>
+
+### O. Model Summary  <a id="model-summary"></a>
 
 | Method | Description |
 |:------:|-------------|

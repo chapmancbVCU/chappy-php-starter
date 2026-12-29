@@ -102,4 +102,24 @@ class UploadsTest extends TestCase {
         $this->assertNull($upload);
         $this->assertTrue($this->model->validationPassed());
     }
+
+    public function test_file_over_the_server_limit_is_reported(): void {
+        $_FILES['image'] = [
+            'name' => 'big.png', 'tmp_name' => '', 'size' => 0, 'error' => UPLOAD_ERR_INI_SIZE, 'type' => ''
+        ];
+        $upload = Uploads::handleUpload('image', $this->model::class, sys_get_temp_dir(), '1KB', $this->model);
+
+        $this->assertNull($upload);
+        $this->assertFalse($this->model->validationPassed());
+        $this->assertStringContainsString('too large', json_encode($this->model->getErrorMessages()));
+    }
+
+    public function test_optional_file_that_was_not_chosen_is_not_an_error(): void {
+        $noFile = ['name' => '', 'tmp_name' => '', 'size' => 0, 'error' => UPLOAD_ERR_NO_FILE, 'type' => ''];
+        foreach([['image' => $noFile], []] as $files) {
+            $_FILES = $files;
+            $this->assertNull(Uploads::handleUpload('image', $this->model::class, sys_get_temp_dir(), '1KB', $this->model));
+            $this->assertTrue($this->model->validationPassed());
+        }
+    }
 }
