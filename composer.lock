@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "10205fd7727dbc2ff665ee0d4db34529",
+    "content-hash": "dfc93b5798cb03a70073a23270a4cc4d",
     "packages": [
         {
             "name": "brick/math",
@@ -142,17 +142,11 @@
         },
         {
             "name": "chappy-php/chappy-php-framework",
-            "version": "v4.8.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/chapmancbVCU/chappy-php-framework.git",
-                "reference": "de63f31a99ffb7069f110d45000d23ef463f5edf"
-            },
+            "version": "dev-main",
             "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/chapmancbVCU/chappy-php-framework/zipball/de63f31a99ffb7069f110d45000d23ef463f5edf",
-                "reference": "de63f31a99ffb7069f110d45000d23ef463f5edf",
-                "shasum": ""
+                "type": "path",
+                "url": "../chappy-php-framework",
+                "reference": "556648c478549f97b056d4f1896fbd6c6bdb98fb"
             },
             "require": {
                 "composer": "*",
@@ -185,14 +179,24 @@
             "type": "library",
             "autoload": {
                 "psr-4": {
-                    "Core\\": "src/core/",
                     "Chappy\\": "src/",
+                    "Core\\": "src/core/",
                     "Console\\": "src/Console/",
-                    "Console\\Helpers\\": "src/Console/Helpers/",
-                    "Console\\Commands\\": "src/Console/Commands/"
+                    "Console\\Commands\\": "src/Console/Commands/",
+                    "Console\\Helpers\\": "src/Console/Helpers/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "scripts": {
+                "analyse": [
+                    "phpstan analyse --memory-limit=1G"
+                ],
+                "build-docs": [
+                    "/Applications/XAMPP/xamppfiles/bin/php src/api-docs/doctum.phar update src/api-docs/doctum.php -v"
+                ],
+                "post-install-cmd": [
+                    "@php src/scripts/setup.php"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -203,11 +207,10 @@
                 }
             ],
             "description": "A lightweight and extensible PHP MVC framework.",
-            "support": {
-                "issues": "https://github.com/chapmancbVCU/chappy-php-framework/issues",
-                "source": "https://github.com/chapmancbVCU/chappy-php-framework/tree/v4.8.1"
-            },
-            "time": "2026-12-29T00:14:19+00:00"
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "doctrine/inflector",
@@ -1372,16 +1375,16 @@
         },
         {
             "name": "phpunit/php-code-coverage",
-            "version": "12.5.11",
+            "version": "12.5.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-                "reference": "b83888e09c19a07c454d8f704e065b5e86c36d4c"
+                "reference": "ec02922e836bf1a7245455bd9aa3b65e80f1ede9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/b83888e09c19a07c454d8f704e065b5e86c36d4c",
-                "reference": "b83888e09c19a07c454d8f704e065b5e86c36d4c",
+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/ec02922e836bf1a7245455bd9aa3b65e80f1ede9",
+                "reference": "ec02922e836bf1a7245455bd9aa3b65e80f1ede9",
                 "shasum": ""
             },
             "require": {
@@ -1398,7 +1401,7 @@
                 "theseer/tokenizer": "^2.0.1"
             },
             "require-dev": {
-                "phpunit/phpunit": "^12.5.50"
+                "phpunit/phpunit": "^12.5.51"
             },
             "suggest": {
                 "ext-pcov": "PHP extension that provides line coverage",
@@ -1436,7 +1439,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/12.5.11"
+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/12.5.12"
             },
             "funding": [
                 {
@@ -1452,7 +1455,7 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-25T08:18:06+00:00"
+            "time": "2026-12-29T05:15:00+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -1725,16 +1728,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "12.5.51",
+            "version": "12.5.52",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "3f21adba3b275ccacd54111ec1e6137d73b7761d"
+                "reference": "01efeed9d1975fdc87d3c66ed67b59342c3c1609"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/3f21adba3b275ccacd54111ec1e6137d73b7761d",
-                "reference": "3f21adba3b275ccacd54111ec1e6137d73b7761d",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/01efeed9d1975fdc87d3c66ed67b59342c3c1609",
+                "reference": "01efeed9d1975fdc87d3c66ed67b59342c3c1609",
                 "shasum": ""
             },
             "require": {
@@ -1747,7 +1750,7 @@
                 "phar-io/manifest": "^2.0.4",
                 "phar-io/version": "^3.2.1",
                 "php": ">=8.3",
-                "phpunit/php-code-coverage": "^12.5.11",
+                "phpunit/php-code-coverage": "^12.5.12",
                 "phpunit/php-file-iterator": "^6.0.2",
                 "phpunit/php-invoker": "^6.0.0",
                 "phpunit/php-text-template": "^5.0.1",
@@ -1762,7 +1765,7 @@
                 "sebastian/recursion-context": "^7.0.1",
                 "sebastian/type": "^6.0.4",
                 "sebastian/version": "^6.0.2",
-                "staabm/side-effects-detector": "^1.0.5"
+                "staabm/side-effects-detector": "^1.0.6"
             },
             "bin": [
                 "phpunit"
@@ -1802,7 +1805,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
                 "security": "https://github.com/sebastianbergmann/phpunit/security/policy",
-                "source": "https://github.com/sebastianbergmann/phpunit/tree/12.5.51"
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/12.5.52"
             },
             "funding": [
                 {
@@ -1810,7 +1813,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-25T13:18:43+00:00"
+            "time": "2026-12-29T06:16:55+00:00"
         },
         {
             "name": "predis/predis",
@@ -6022,7 +6025,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "chappy-php/chappy-php-framework": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
