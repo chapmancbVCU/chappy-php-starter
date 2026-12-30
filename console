@@ -5,6 +5,7 @@
  */
 
 use Symfony\Component\Console\Application;
+use Core\Lib\Utilities\Config;
 
 // Define path-related constants
 define('DS', DIRECTORY_SEPARATOR);
@@ -17,7 +18,7 @@ require_once ROOT . DS . 'vendor' . DS . 'autoload.php';
 require_once ROOT . DS . 'vendor' . DS . 'chappy-php' . DS . 'chappy-php-framework' . DS . 'src' . DS . 'scripts' . DS . 'bootstrap.php';
 
 // Initialize Symfony Console application
-$app = new Application();
+$app = new Application("Chappy PHP:", Config::get('config.version'));
 
 // Define all command sources
 $commandSources = [
@@ -50,6 +51,5 @@ foreach ($commandSources as $source) {
         }
     }
 }
-
 
 $app->run();
