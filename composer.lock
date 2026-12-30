@@ -146,7 +146,7 @@
             "dist": {
                 "type": "path",
                 "url": "../chappy-php-framework",
-                "reference": "556648c478549f97b056d4f1896fbd6c6bdb98fb"
+                "reference": "ee245673ee6aed7cee42fbec5477e7a580711a52"
             },
             "require": {
                 "composer": "*",
