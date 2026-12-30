@@ -38,7 +38,7 @@ use Core\Services\UserService;
 
 ## 2. Public Methods <a id="public-methods"></a>
 ### A. `deleteIfAllowed()`
-Deletes a user if they are not an admin. Optionally removes their profile images if `$unlink` is `true`.  Appropriate messaging is displayed based on success or failure.
+Deletes a user if they do not have the `Admin` ACL. Optionally removes their profile images if `$unlink` is `true`.  Appropriate messaging is displayed based on success or failure.
 
 Parameters:
 - `int $id` - The id for user we want to delete.

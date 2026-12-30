@@ -10,8 +10,9 @@ nav_order: 3
 2. [How ACLs Work](#how-it-works) 
 3. [acl.json File](#acl-file)
 4. [Controllers and Views](#controllers-and-views)
-5. [Developer Checklist: Adding a New ACL Role](#checklist)
-6. [See Also](#see-also)
+5. [Assigning ACLs](#assigning)
+6. [Developer Checklist: Adding a New ACL Role](#checklist)
+7. [See Also](#see-also)
 
 <br>
 
@@ -142,16 +143,53 @@ Use the same name for:
 
 <br>
 
-## 5. ✅ Developer Checklist: Adding a New ACL Role <a id="checklist"></a>
+## 5. Assigning ACLs <a id="assigning"></a>
+Administrators can assign ACLs to other users in the administration dashboard.  They can't change their own.
+
+### A. The First User <a id="first-user"></a>
+The first user that registers is assigned the ACLs in `config/auth.php`.  Add the ones that your project needs so that you don't have to assign them again each time you refresh the database:
+```php
+'first_user_acls' => ['Admin', 'DBInspector', 'Streamer'],
+```
+
+- Any that are missing from the `acl` table are added.
+- Include `Admin`, or nobody will be able to use the administration dashboard.
+
+> ⚠️ **On a public site, register your account before anyone else can.**  The first person to register becomes the administrator.
+
+<br>
+
+### B. The Command Line <a id="user-acl"></a>
+Use the `user:acl` command to change the ACLs of any user:
+```bash
+php console user:acl chad --add=Streamer
+php console user:acl chad --add=Streamer --remove=DBInspector
+```
+
+Display the ACLs of a user:
+```bash
+php console user:acl chad
+```
+
+This is also how you can restore access when there are no administrators.
+
+<br>
+
+### C. Usernames in acl.json <a id="usernames"></a>
+An entry in `acl.json` with the name of a user, in lowercase, gives access to only that user.  Since anyone could choose that name, new users can't register with a username that matches an entry.  Add the entry after the user registers.
+
+<br>
+
+## 6. ✅ Developer Checklist: Adding a New ACL Role <a id="checklist"></a>
 1. Add the new role to the acl.json file
 2. Add matching permissions (controllers/actions)
-3. Set the role name in the user table (acl column)
+3. Assign the role with the `user:acl` command or the administration dashboard
 4. Create any new views or controllers needed
 5. Test access control flow
 
 <br>
 
-## 6. 🔗 See Also <a id="see-also"></a>
+## 7. 🔗 See Also <a id="see-also"></a>
 - [User Registration and Authentication](user_registration_and_authentication)
 - [Views](views)
 - [Session and Flash Messages](session_and_flash_messages)

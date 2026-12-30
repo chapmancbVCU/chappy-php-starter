@@ -161,7 +161,7 @@ ACLService::updateUserACLs($user, $existing, $all, $posted);
 ### I. `setAclAtRegistration()`
 
 Returns the default ACL value for a new user:
-- "Admin" if no users exist yet
+- The value of `first_user_acls` in `config/auth.php` if no users exist yet
 - "" (blank string) otherwise
 
 Returns:

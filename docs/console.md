@@ -217,6 +217,7 @@ Each of these commands can accept the following flags:
 | [`schedule:list`](schedule#checking) | Lists scheduled tasks and when they run | |
 | [`schedule:run`](schedule#cron) | Runs the scheduled tasks that are due | [`--task`](schedule#checking) |
 | [`script:run`](shell#scripts) | Runs a script from `app/Scripts` | [`--category`](shell#scripts), <br>[`--param`](shell#scripts) |
+| [`user:acl`](access_control_levels#user-acl) | Displays, adds, and removes the ACLs of a user | [`--add`](access_control_levels#user-acl), <br>[`--remove`](access_control_levels#user-acl) |
 | `tools:rm-profile-images` | Removes all profile images | |
 | `dev:composer` | Deploys development scripts for switching between local and remote framework repo.  Use `--win` flag to generate `.bat` version of file. | `--win` |
 
