@@ -79,4 +79,14 @@ class UserAclTest extends ApplicationTestCase {
         $this->assertSame(Command::FAILURE, UserAcl::update('no_such_user', ['Admin']));
         $this->assertSame([''], $this->aclsOf($id));
     }
+
+    public function test_acl_that_is_assigned_is_not_deleted(): void {
+        ACLService::createIfMissing('DBInspector');
+        $acl = ACL::findFirst(['conditions' => 'acl = ?', 'bind' => ['DBInspector']]);
+        $this->createUser('test_user', ['DBInspector']);
+        $this->assertFalse(ACLService::deleteIfAllowed($acl->id));
+
+        UserAcl::update('test_user', [], ['DBInspector']);
+        $this->assertTrue(ACLService::deleteIfAllowed($acl->id));
+    }
 }
